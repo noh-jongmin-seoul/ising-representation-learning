@@ -28,7 +28,8 @@ def prepare():
     if not (seed == policy["seed"] == 42 and cfg["split"]["train_fraction"] == 0.7
             and policy["train_per_stratum"] == 700 and policy["validation_per_stratum"] == 300
             and policy["test"]["retain_all"] and policy["test"]["rows"] == 51000
-            and policy["exceptions"] == ["all_zero", "all_one"]
+            and policy["spec_version"] == cfg["spec_version"]
+            and policy["method"] == "stratified_random_rows"
             and cfg["physics"]["boundary"] == policy["boundary"] == "open"
             and tuple(cfg["physics"]["distances"]) == DISTANCES):
         raise ValueError("Review split policy and physics settings")
@@ -37,8 +38,8 @@ def prepare():
         raise ValueError("Unexpected source roles")
     x = np.load(DATA / "raw" / base, mmap_mode="r")
     t = np.load(DATA / "raw" / base.replace(".npy", "-lbl.npy"))[:, 1]
+    train, val = stratify(t, seed)
     patterns = keys(x)
-    train, val = stratify(patterns, t, seed)
     test_keys = keys(np.load(DATA / "raw" / test, mmap_mode="r"))
     if len(test_keys) != 51000 or not np.array_equal(np.sort(np.r_[train, val]), np.arange(51000)):
         raise ValueError("Incomplete partition")
@@ -46,12 +47,10 @@ def prepare():
     groups = {k: counts(test_keys if k == "test" else patterns, idx) for k, idx in indices.items()}
     pairs = {a + "_" + b: overlap(groups[a], groups[b]) for a, b in
              (("train", "validation"), ("train", "test"), ("validation", "test"))}
-    if pairs["train_validation"]["non_aligned"]:
-        raise ValueError("Unexpected Train/Validation overlap")
     report = dict(spec_version=cfg["spec_version"], seed=seed, numpy=np.__version__,
                   rng="PCG64", policy_sha256=digest(policy_path), source_sha256=hashes,
                   stratification="stored_temperature", boundary="open", distances=list(DISTANCES),
-                  algorithm="v1.1-B: zero then one by ascending temperature, shuffled sorted duplicate keys, then shuffled singletons per ascending temperature. Sorted zero-based source rows.",
+                  algorithm="Ascending stored temperatures, PCG64 permutation of source rows per temperature, first 300 validation, remaining 700 train. Sorted zero-based source indices.",
                   test_access="2026-12-09: source hashes, row count, exact overlaps and full indices only",
                   artifacts={}, splits={}, overlap=pairs)
     for k, idx in indices.items():

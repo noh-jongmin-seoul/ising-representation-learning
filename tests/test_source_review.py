@@ -8,7 +8,7 @@ import pytest
 
 from ising.physics.observables import DISTANCES
 from ising.utils.config import load_config
-from scripts.verify_source import verify_members
+from scripts.verify_source import check_release, verify_members
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -44,12 +44,22 @@ def test_policy_and_evidence():
     assert policy["validation_per_stratum"] * 51 == 15300
     assert policy["test"]["retain_all"] and policy["test"]["rows"] == 51000
     review = manifest["train_review"]
-    low, second = review["lowest_two_strata"]
-    assert low["all_zero"] > 300 and second["all_one"] > 300
-    assert low["all_zero"] + low["all_one"] == 703
-    assert review["aligned_exception_feasible"] and review["minimum_singleton_slack"] == 32
+    assert policy["method"] == "stratified_random_rows"
+    assert policy["test_diagnostic"] is False
     assert review["truncation_hypothesis_matches_all"]
     assert len(manifest["verified_member_and_local_sha256"]) == 4
     assert manifest["md5_matches"] == (manifest["observed_md5"] == manifest["published_md5"])
-    if not manifest["md5_matches"]:
-        assert policy["main_experiment_hold"]
+    assert policy["main_experiment_hold"] is False
+    assert policy["spec_version"] == config["spec_version"] == "v1.3"
+
+
+def test_known_discrepancy_only(capsys):
+    meta = ROOT / "data/metadata"
+    baseline = json.loads((meta / "dataset_manifest.json").read_text())
+    split = json.loads((meta / "split_manifest.json").read_text())
+    check_release(baseline, baseline, split)
+    assert "ISS-001" in capsys.readouterr().err
+    with pytest.raises(ValueError, match="archive"):
+        check_release(dict(baseline, archive_sha256="changed"), baseline, split)
+    with pytest.raises(ValueError, match="Source SHA-256"):
+        check_release(baseline, baseline, dict(split, source_sha256={}))

@@ -5,34 +5,33 @@ from pathlib import Path
 import numpy as np
 import pytest
 
-from ising.data.splits import ALIGNED, digest, stratify
+from ising.data.splits import digest, stratify
 
 DATA = Path(__file__).resolve().parents[1] / "data"
 REPORT = json.loads((DATA / "metadata/split_manifest.json").read_text())
 
 
-def test_grouping_with_cross_temperature_duplicate():
-    t = np.repeat(np.arange(51), 1000)
-    patterns = list(range(len(t)))
-    patterns[0:10] = [ALIGNED[0]] * 10
-    patterns[10:15] = [ALIGNED[1]] * 5
-    patterns[1000] = patterns[20]
-    # Integer keys are synthetic, and only the repeated integer goes into the shuffle.
-    train, val = stratify(patterns, t, 42)
-    assert (20 in val) == (1000 in val)
-    assert sum(val < 10) == 3 and sum((val >= 10) & (val < 15)) == 2
+def test_stratified_random_rows():
+    t = np.tile(np.arange(51), 1000)
+    train, val = stratify(t, 42)
+    np.testing.assert_array_equal(np.sort(np.r_[train, val]), np.arange(len(t)))
     assert np.all(np.bincount(t[val]) == 300)
     assert np.all(np.bincount(t[train]) == 700)
+    np.testing.assert_array_equal(val, stratify(t, 42)[1])
+    assert not np.array_equal(val, stratify(t, 123)[1])
     with pytest.raises(ValueError):
-        stratify(patterns, t[:-1], 42)
+        stratify(t[:-1], 42)
+    t[0] = 1
+    with pytest.raises(ValueError):
+        stratify(t, 42)
 
 
 def test_manifest_consistency():
     assert REPORT["policy_sha256"] == digest(DATA / "metadata/split_policy.json")
     assert len(REPORT["strata"]) == 51
     assert all((r["train"], r["validation"]) == (700, 300) for r in REPORT["strata"])
-    assert REPORT["overlap"]["train_validation"]["non_aligned"] == 0
-    assert REPORT["overlap"]["train_validation"]["shared"] == 2
+    assert REPORT["spec_version"] == "v1.3"
+    assert REPORT["overlap"]["train_validation"]["shared"] == 325
 
 
 @pytest.mark.skipif(not (DATA / "splits/train.npy").exists(), reason="requires local prepared data")
@@ -46,6 +45,9 @@ def test_saved_data():
     np.testing.assert_array_equal(test, np.arange(51000))
     x = np.load(DATA / "raw/ising-32x32.npy", mmap_mode="r")
     t = np.load(DATA / "raw/ising-32x32-lbl.npy")[:, 1]
+    regenerated = stratify(t, REPORT["seed"])
+    np.testing.assert_array_equal(train, regenerated[0])
+    np.testing.assert_array_equal(val, regenerated[1])
     for ids, n in ((train, 700), (val, 300)):
         assert np.all(np.unique(t[ids], return_counts=True)[1] == n)
     # Independent raw byte comparison, without the production packing routine.
@@ -59,8 +61,6 @@ def test_saved_data():
         assert len(common) == stats["shared"]
         assert sum(left[k] for k in common) == stats["left_rows"]
         assert sum(right[k] for k in common) == stats["right_rows"]
-        if i == 0 and j == 1:
-            assert common == {bytes(1024), bytes([1])*1024}
     spins = np.load(DATA / "processed/base_spins.npy", mmap_mode="r")
     features = np.load(DATA / "processed/base_observables.npy")
     assert spins.dtype == features.dtype == np.float32

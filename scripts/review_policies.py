@@ -33,20 +33,18 @@ def diagnostics(x, t):
                            distance16=float(distant), file_lag1_m=float(np.corrcoef(mag[:-1], mag[1:])[0, 1])))
     report = dict(seed=42, numpy=np.__version__, train_only=True, boundary_probes=probes)
     patterns = keys(x)
-    for name, grouped in (("A_random", False), ("B_grouped", True)):
-        train, val = stratify(patterns, t, 42, grouped=grouped)
-        result = overlap(counts(patterns, train), counts(patterns, val))
-        low = strata[strata <= 1.5]
-        for label, values in (("abs_m", absolute), ("m", m), ("C1", corr[:, 0]),
-                              ("aligned_fraction", absolute == 1)):
-            gaps = [abs(float(values[train][t[train] == z].mean()) -
-                        float(values[val][t[val] == z].mean())) for z in low]
-            result["low_mean_absolute_gap_" + label] = float(np.mean(gaps))
-        report[name] = result
+    train, val = stratify(t, 42)
+    result = overlap(counts(patterns, train), counts(patterns, val))
+    low = strata[strata <= 1.5]
+    for label, values in (("abs_m", absolute), ("m", m), ("C1", corr[:, 0]),
+                          ("aligned_fraction", absolute == 1)):
+        gaps = [abs(float(values[train][t[train] == z].mean()) -
+                    float(values[val][t[val] == z].mean())) for z in low]
+        result["low_mean_absolute_gap_" + label] = float(np.mean(gaps))
+    report["A_random"] = result
     return report
 
 
 if __name__ == "__main__":
     result = diagnostics(*load_train())
-    (DATA / "metadata/policy_review.json").write_text(json.dumps(result, indent=2) + "\n")
     print(json.dumps(result, indent=2))

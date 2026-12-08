@@ -1,9 +1,9 @@
 {
-  "spec_version": "v1.1",
+  "spec_version": "v1.3",
   "seed": 42,
   "numpy": "2.4.1",
   "rng": "PCG64",
-  "policy_sha256": "3e5751026c1bb0660d6c87baabcaa6a7c6217225a381b0b67865007b21d7119e",
+  "policy_sha256": "94ae92e7a9d7141661c8d30f2bbf710d7e0bc9bfc4d86e8dfdb735d1f748456b",
   "source_sha256": {
     "ising-32x32-lbl.npy": "068af5385d56ccac9f5a6e2cd4a7c8fbb7fc53bb4a19454a7098624cabba3bc9",
     "ising-32x32.npy": "ce7a036e925b0769a607c935e0d0c73d59ad8ca3efb3962e385f63ed6e86e901",
@@ -18,7 +18,7 @@
     4,
     8
   ],
-  "algorithm": "v1.1-B: zero then one by ascending temperature, shuffled sorted duplicate keys, then shuffled singletons per ascending temperature. Sorted zero-based source rows.",
+  "algorithm": "Ascending stored temperatures, PCG64 permutation of source rows per temperature, first 300 validation, remaining 700 train. Sorted zero-based source indices.",
   "test_access": "2026-12-09: source hashes, row count, exact overlaps and full indices only",
   "artifacts": {
     "processed/base_observables.npy": {
@@ -47,14 +47,14 @@
       "dtype": "int64"
     },
     "splits/train.npy": {
-      "sha256": "6939e7f689e11494fe661dd83fb81fa1d2aa566d71141a338d0db017ca53b31d",
+      "sha256": "beef62dc81c5702ce8f25cb6352a7b6884d2ae80fabe73f03a66cb6b0e54e890",
       "shape": [
         35700
       ],
       "dtype": "int64"
     },
     "splits/validation.npy": {
-      "sha256": "f627c8738335e09471fc4985a624e583e6ccb11b891b82376ecd4fd6a8988bf3",
+      "sha256": "4621f929ce1c611875bde00a875ae22f127689d574a1a4106c8e77b252b59419",
       "shape": [
         15300
       ],
@@ -66,18 +66,18 @@
       "source": "ising-32x32.npy",
       "labels": "ising-32x32-lbl.npy",
       "rows": 35700,
-      "unique": 33205,
-      "duplicate_excess": 2495,
-      "repeated_rows": 2938,
+      "unique": 33377,
+      "duplicate_excess": 2323,
+      "repeated_rows": 2694,
       "index": "splits/train.npy"
     },
     "validation": {
       "source": "ising-32x32.npy",
       "labels": "ising-32x32-lbl.npy",
       "rows": 15300,
-      "unique": 14252,
-      "duplicate_excess": 1048,
-      "repeated_rows": 1243,
+      "unique": 14403,
+      "duplicate_excess": 897,
+      "repeated_rows": 990,
       "index": "splits/validation.npy"
     },
     "test": {
@@ -92,22 +92,19 @@
   },
   "overlap": {
     "train_validation": {
-      "shared": 2,
-      "non_aligned": 0,
-      "left_rows": 1859,
-      "right_rows": 795
+      "shared": 325,
+      "left_rows": 2304,
+      "right_rows": 1176
     },
     "train_test": {
-      "shared": 674,
-      "non_aligned": 672,
-      "left_rows": 2974,
-      "right_rows": 3783
+      "shared": 762,
+      "left_rows": 2935,
+      "right_rows": 3929
     },
     "validation_test": {
-      "shared": 292,
-      "non_aligned": 290,
-      "left_rows": 1254,
-      "right_rows": 3141
+      "shared": 419,
+      "left_rows": 1293,
+      "right_rows": 3366
     }
   },
   "strata": [

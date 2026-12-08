@@ -1,6 +1,7 @@
 """Verify the release without extracting it or generating split indices."""
 import hashlib
 import json
+import sys
 import tarfile
 from pathlib import Path
 
@@ -36,34 +37,31 @@ def verify_members(path, expected):
 
 
 def review_train(x, labels):
-    # Count groups globally, including repeats across temperature blocks.
-    flat = x.reshape(len(x), -1)
-    _, ids, counts = np.unique(np.packbits(flat, axis=1), axis=0,
-                               return_inverse=True, return_counts=True)
     temperatures = np.unique(labels[:, 1])
     nominal = [i / 100 for i in range(100, 351, 5)]
     if len(temperatures) != 51 or not np.array_equal(labels[:, 0], labels[:, 1] > 2.269):
         raise ValueError("Unexpected temperature or phase labels")
-    aligned = [np.all(flat == value, axis=1) for value in (0, 1)]
-    rows = []
-    for t, candidate in zip(temperatures, nominal, strict=True):
-        mask = labels[:, 1] == t
-        if mask.sum() != 1000:
-            raise ValueError("Unexpected stratum size")
-        zeros, ones = [int((mask & group).sum()) for group in aligned]
-        # Nearest integer, ties up. Remaining slots can use global singletons.
-        slots = 300 - sum((3 * n + 5) // 10 for n in (zeros, ones))
-        singles = int((counts[ids[mask]] == 1).sum())
-        rows.append(dict(stored=float(t), nominal=candidate, all_zero=zeros,
-                         all_one=ones, singletons=singles, remaining_val_slots=slots))
+    if len(x) != len(labels) or not np.all(np.unique(labels[:, 1], return_counts=True)[1] == 1000):
+        raise ValueError("Unexpected stratum size")
     return {
         "phase_threshold_consistent": True,
-        "truncation_hypothesis_matches_all": all(int(r["nominal"] * 100) / 100 == r["stored"] for r in rows),
-        "temperature_exceptions": [r for r in rows if r["stored"] != r["nominal"]],
-        "lowest_two_strata": rows[:2],
-        "aligned_exception_feasible": all(0 <= r["remaining_val_slots"] <= r["singletons"] for r in rows),
-        "minimum_singleton_slack": min(r["singletons"] - r["remaining_val_slots"] for r in rows),
+        "truncation_hypothesis_matches_all": all(
+            int(candidate * 100) / 100 == stored
+            for candidate, stored in zip(nominal, temperatures, strict=True)
+        ),
     }
+
+
+def check_release(report, baseline, split):
+    hashes = report["verified_member_and_local_sha256"]
+    if (len(hashes) != 4 or hashes != baseline["verified_member_and_local_sha256"]
+            or hashes != split["source_sha256"]):
+        raise ValueError("Source SHA-256 differs from fixed dataset or split")
+    if any(report[key] != baseline[key] for key in ("archive_sha256", "archive_bytes")):
+        raise ValueError("Unreviewed release archive")
+    if not report["md5_matches"]:
+        print("Warning: ISS-001 published MD5 mismatch; four source SHA-256 values verified.",
+              file=sys.stderr)
 
 
 def main():
@@ -85,10 +83,12 @@ def main():
         "license": None, "generation_boundary": None, "chain_ids": None,
         "test_access": "Archive member and local file hashes only. No Test observables or scores.",
     }
-    (META / "dataset_manifest.json").write_text(json.dumps(report, indent=2) + "\n")
+    baseline = json.loads((META / "dataset_manifest.json").read_text())
+    split = json.loads((META / "split_manifest.json").read_text())
+    check_release(report, baseline, split)
+    if any(baseline["train_review"][k] != v for k, v in report["train_review"].items()):
+        raise ValueError("Train review differs from recorded results")
     print(f"Member hashes verified. Published MD5 matches: {md5 == EXPECTED}")
-    if md5 != EXPECTED or len(data) != 8991976:
-        raise SystemExit("Release discrepancy: hold main experiments")
 
 
 if __name__ == "__main__":
