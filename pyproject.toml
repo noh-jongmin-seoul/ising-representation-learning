@@ -1,0 +1,15 @@
+[build-system]
+requires = ["setuptools==81.0.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ising-representation-learning"
+version = "0.1.0"
+requires-python = ">=3.12,<3.13"
+dependencies = ["numpy", "torch", "PyYAML"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

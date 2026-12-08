@@ -1,0 +1,32 @@
+spec_version: "v1.1"
+device: auto
+dtype: float32
+
+split:
+  seed: 42
+  train_fraction: 0.7  # 제공 Train 내부 목표 비율
+  policy: null
+  manifest: null
+
+model:
+  architectures: [mlp, cnn]
+  latent_dims: [4, 16, 64]
+  cnn_padding: null  # 경계조건 조사 후 결정
+
+training:
+  seeds: [42, 123, 2026]
+  batch_size: 256
+  epochs: 30
+  budget_confirmed: false
+  shuffle_train: true
+  drop_last: false
+  loss: mse
+  optimizer:
+    name: adam
+    betas: [0.9, 0.999]
+    eps: 1.0e-8
+    weight_decay: 0.0
+
+lr_search:
+  candidates: [0.0003, 0.001, 0.003]
+  proposed_seed: 17

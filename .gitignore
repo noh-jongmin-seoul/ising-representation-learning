@@ -11,3 +11,18 @@
 
 # Local research design document.
 /research_design_specification.md
+
+# Project Python environment and caches
+/.venv/
+__pycache__/
+.pytest_cache/
+.ipynb_checkpoints/
+
+# Local package metadata, model weights and latent arrays
+*.egg-info/
+/build/
+/dist/
+/outputs/checkpoints/
+/outputs/latents/
+*.pt
+*.pth
