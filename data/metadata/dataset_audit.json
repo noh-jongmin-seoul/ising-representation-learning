@@ -1,0 +1,1935 @@
+{
+  "audit_date": "2026-12-09",
+  "numpy_version": "2.4.1",
+  "source_documentation": "https://github.com/quantumdata/docs/blob/master/ising.md",
+  "archive_md5_verified": false,
+  "archive_md5_note": "Original tar.gz is absent; per-file SHA-256 is a local fingerprint, not provider verification.",
+  "unresolved": [
+    "boundary conditions",
+    "generator and chain IDs",
+    "sample independence",
+    "data license",
+    "provider test split semantics",
+    "temperature label provenance"
+  ],
+  "test_inspection_scope": "Structure, labels, checksums, exact duplicate overlap only; no test observables or model scores.",
+  "datasets": {
+    "base": {
+      "files": {
+        "ising-32x32.npy": {
+          "bytes": 52224128,
+          "sha256": "ce7a036e925b0769a607c935e0d0c73d59ad8ca3efb3962e385f63ed6e86e901"
+        },
+        "ising-32x32-lbl.npy": {
+          "bytes": 816128,
+          "sha256": "068af5385d56ccac9f5a6e2cd4a7c8fbb7fc53bb4a19454a7098624cabba3bc9"
+        }
+      },
+      "snapshot_shape": [
+        51000,
+        32,
+        32
+      ],
+      "snapshot_dtype": "int8",
+      "label_shape": [
+        51000,
+        2
+      ],
+      "label_dtype": "float64",
+      "spin_values": [
+        0,
+        1
+      ],
+      "finite": true,
+      "unique_configurations": 47455,
+      "duplicate_excess_samples": 3545,
+      "samples_in_repeated_groups": 4181,
+      "largest_duplicate_group": 1377,
+      "adjacent_identical_pairs": 1005,
+      "by_temperature": [
+        {
+          "stored_temperature": 1.0,
+          "nearest_nominal_temperature_candidate": 1.0,
+          "temperature_difference": 0.0,
+          "count": 1000,
+          "phases": [
+            0.0
+          ],
+          "first_index": 50000,
+          "last_index": 50999,
+          "contiguous_block": true,
+          "unique_configurations": 279,
+          "magnetization_mean": -0.2038671875,
+          "absolute_magnetization_mean": 0.9993125,
+          "magnetization_std": 0.9782969940385802,
+          "fully_aligned_count": 703,
+          "open_correlation_mean": {
+            "1": 0.9986512096774194,
+            "2": 0.9986312500000001,
+            "4": 0.9986183035714286,
+            "8": 0.9985989583333333
+          }
+        },
+        {
+          "stored_temperature": 1.05,
+          "nearest_nominal_temperature_candidate": 1.05,
+          "temperature_difference": 0.0,
+          "count": 1000,
+          "phases": [
+            0.0
+          ],
+          "first_index": 49000,
+          "last_index": 49999,
+          "contiguous_block": true,
+          "unique_configurations": 396,
+          "magnetization_mean": -0.041857421875,
+          "absolute_magnetization_mean": 0.998912109375,
+          "magnetization_std": 0.998035942101246,
+          "fully_aligned_count": 592,
+          "open_correlation_mean": {
+            "1": 0.997890120967742,
+            "2": 0.9978302083333334,
+            "4": 0.9978370535714286,
+            "8": 0.9978033854166667
+          }
+        },
+        {
+          "stored_temperature": 1.1,
+          "nearest_nominal_temperature_candidate": 1.1,
+          "temperature_difference": 0.0,
+          "count": 1000,
+          "phases": [
+            0.0
+          ],
+          "first_index": 48000,
+          "last_index": 48999,
+          "contiguous_block": true,
+          "unique_configurations": 533,
+          "magnetization_mean": 0.097814453125,
+          "absolute_magnetization_mean": 0.998330078125,
+          "magnetization_std": 0.9935284914731878,
+          "fully_aligned_count": 442,
+          "open_correlation_mean": {
+            "1": 0.9967550403225806,
+            "2": 0.996684375,
+            "4": 0.9966640625,
+            "8": 0.9966289062499999
+          }
+        },
+        {
+          "stored_temperature": 1.14,
+          "nearest_nominal_temperature_candidate": 1.15,
+          "temperature_difference": -0.01,
+          "count": 1000,
+          "phases": [
+            0.0
+          ],
+          "first_index": 47000,
+          "last_index": 47999,
+          "contiguous_block": true,
+          "unique_configurations": 619,
+          "magnetization_mean": 0.093798828125,
+          "absolute_magnetization_mean": 0.997876953125,
+          "magnetization_std": 0.9934610820130081,
+          "fully_aligned_count": 363,
+          "open_correlation_mean": {
+            "1": 0.9959153225806452,
+            "2": 0.9957729166666667,
+            "4": 0.9957723214285714,
+            "8": 0.9958033854166667
+          }
+        },
+        {
+          "stored_temperature": 1.2,
+          "nearest_nominal_temperature_candidate": 1.2,
+          "temperature_difference": 0.0,
+          "count": 1000,
+          "phases": [
+            0.0
+          ],
+          "first_index": 46000,
+          "last_index": 46999,
+          "contiguous_block": true,
+          "unique_configurations": 741,
+          "magnetization_mean": -0.02801171875,
+          "absolute_magnetization_mean": 0.99703515625,
+          "magnetization_std": 0.9966450585165239,
+          "fully_aligned_count": 241,
+          "open_correlation_mean": {
+            "1": 0.9943185483870968,
+            "2": 0.9940833333333334,
+            "4": 0.9940569196428571,
+            "8": 0.9939934895833332
+          }
+        },
+        {
+          "stored_temperature": 1.25,
+          "nearest_nominal_temperature_candidate": 1.25,
+          "temperature_difference": 0.0,
+          "count": 1000,
+          "phases": [
+            0.0
+          ],
+          "first_index": 45000,
+          "last_index": 45999,
+          "contiguous_block": true,
+          "unique_configurations": 818,
+          "magnetization_mean": 0.035939453125,
+          "absolute_magnetization_mean": 0.996169921875,
+          "magnetization_std": 0.9955261943882875,
+          "fully_aligned_count": 165,
+          "open_correlation_mean": {
+            "1": 0.9927741935483871,
+            "2": 0.9923968750000001,
+            "4": 0.9923582589285714,
+            "8": 0.9923606770833334
+          }
+        },
+        {
+          "stored_temperature": 1.3,
+          "nearest_nominal_temperature_candidate": 1.3,
+          "temperature_difference": 0.0,
+          "count": 1000,
+          "phases": [
+            0.0
+          ],
+          "first_index": 44000,
+          "last_index": 44999,
+          "contiguous_block": true,
+          "unique_configurations": 928,
+          "magnetization_mean": -0.03404296875,
+          "absolute_magnetization_mean": 0.994796875,
+          "magnetization_std": 0.9942198233663834,
+          "fully_aligned_count": 67,
+          "open_correlation_mean": {
+            "1": 0.9901582661290322,
+            "2": 0.9896229166666667,
+            "4": 0.9896004464285715,
+            "8": 0.9896588541666667
+          }
+        },
+        {
+          "stored_temperature": 1.35,
+          "nearest_nominal_temperature_candidate": 1.35,
+          "temperature_difference": 0.0,
+          "count": 1000,
+          "phases": [
+            0.0
+          ],
+          "first_index": 43000,
+          "last_index": 43999,
+          "contiguous_block": true,
+          "unique_configurations": 953,
+          "magnetization_mean": -0.027654296875,
+          "absolute_magnetization_mean": 0.993294921875,
+          "magnetization_std": 0.9929177533016643,
+          "fully_aligned_count": 40,
+          "open_correlation_mean": {
+            "1": 0.9873941532258065,
+            "2": 0.9866541666666666,
+            "4": 0.9866138392857142,
+            "8": 0.9865690104166666
+          }
+        },
+        {
+          "stored_temperature": 1.4,
+          "nearest_nominal_temperature_candidate": 1.4,
+          "temperature_difference": 0.0,
+          "count": 1000,
+          "phases": [
+            0.0
+          ],
+          "first_index": 42000,
+          "last_index": 42999,
+          "contiguous_block": true,
+          "unique_configurations": 971,
+          "magnetization_mean": -0.043880859375,
+          "absolute_magnetization_mean": 0.991318359375,
+          "magnetization_std": 0.9903591107932245,
+          "fully_aligned_count": 30,
+          "open_correlation_mean": {
+            "1": 0.9839052419354839,
+            "2": 0.9827770833333334,
+            "4": 0.9827321428571428,
+            "8": 0.9827486979166666
+          }
+        },
+        {
+          "stored_temperature": 1.45,
+          "nearest_nominal_temperature_candidate": 1.45,
+          "temperature_difference": 0.0,
+          "count": 1000,
+          "phases": [
+            0.0
+          ],
+          "first_index": 41000,
+          "last_index": 41999,
+          "contiguous_block": true,
+          "unique_configurations": 991,
+          "magnetization_mean": -0.045623046875,
+          "absolute_magnetization_mean": 0.989134765625,
+          "magnetization_std": 0.9880974618335373,
+          "fully_aligned_count": 11,
+          "open_correlation_mean": {
+            "1": 0.9801199596774194,
+            "2": 0.978540625,
+            "4": 0.978359375,
+            "8": 0.97826953125
+          }
+        },
+        {
+          "stored_temperature": 1.5,
+          "nearest_nominal_temperature_candidate": 1.5,
+          "temperature_difference": 0.0,
+          "count": 1000,
+          "phases": [
+            0.0
+          ],
+          "first_index": 40000,
+          "last_index": 40999,
+          "contiguous_block": true,
+          "unique_configurations": 1000,
+          "magnetization_mean": -0.020056640625,
+          "absolute_magnetization_mean": 0.986490234375,
+          "magnetization_std": 0.9863042514108746,
+          "fully_aligned_count": 0,
+          "open_correlation_mean": {
+            "1": 0.9755211693548387,
+            "2": 0.9734260416666667,
+            "4": 0.9731930803571428,
+            "8": 0.9732395833333333
+          }
+        },
+        {
+          "stored_temperature": 1.55,
+          "nearest_nominal_temperature_candidate": 1.55,
+          "temperature_difference": 0.0,
+          "count": 1000,
+          "phases": [
+            0.0
+          ],
+          "first_index": 39000,
+          "last_index": 39999,
+          "contiguous_block": true,
+          "unique_configurations": 1000,
+          "magnetization_mean": -0.005759765625,
+          "absolute_magnetization_mean": 0.983130859375,
+          "magnetization_std": 0.9831414843962754,
+          "fully_aligned_count": 0,
+          "open_correlation_mean": {
+            "1": 0.969992943548387,
+            "2": 0.9669927083333333,
+            "4": 0.9666350446428572,
+            "8": 0.9665846354166666
+          }
+        },
+        {
+          "stored_temperature": 1.6,
+          "nearest_nominal_temperature_candidate": 1.6,
+          "temperature_difference": 0.0,
+          "count": 1000,
+          "phases": [
+            0.0
+          ],
+          "first_index": 38000,
+          "last_index": 38999,
+          "contiguous_block": true,
+          "unique_configurations": 1000,
+          "magnetization_mean": -0.005740234375,
+          "absolute_magnetization_mean": 0.979505859375,
+          "magnetization_std": 0.979523610847442,
+          "fully_aligned_count": 0,
+          "open_correlation_mean": {
+            "1": 0.9640745967741935,
+            "2": 0.9601010416666667,
+            "4": 0.9595658482142857,
+            "8": 0.9595455729166668
+          }
+        },
+        {
+          "stored_temperature": 1.65,
+          "nearest_nominal_temperature_candidate": 1.65,
+          "temperature_difference": 0.0,
+          "count": 1000,
+          "phases": [
+            0.0
+          ],
+          "first_index": 37000,
+          "last_index": 37999,
+          "contiguous_block": true,
+          "unique_configurations": 1000,
+          "magnetization_mean": 0.019810546875,
+          "absolute_magnetization_mean": 0.975271484375,
+          "magnetization_std": 0.975113292960738,
+          "fully_aligned_count": 0,
+          "open_correlation_mean": {
+            "1": 0.9570725806451613,
+            "2": 0.952028125,
+            "4": 0.9510658482142856,
+            "8": 0.9509375000000001
+          }
+        },
+        {
+          "stored_temperature": 1.7,
+          "nearest_nominal_temperature_candidate": 1.7,
+          "temperature_difference": 0.0,
+          "count": 1000,
+          "phases": [
+            0.0
+          ],
+          "first_index": 36000,
+          "last_index": 36999,
+          "contiguous_block": true,
+          "unique_configurations": 1000,
+          "magnetization_mean": 0.039083984375,
+          "absolute_magnetization_mean": 0.969833984375,
+          "magnetization_std": 0.9691070349169795,
+          "fully_aligned_count": 0,
+          "open_correlation_mean": {
+            "1": 0.9486058467741936,
+            "2": 0.941903125,
+            "4": 0.9406071428571429,
+            "8": 0.9405364583333333
+          }
+        },
+        {
+          "stored_temperature": 1.75,
+          "nearest_nominal_temperature_candidate": 1.75,
+          "temperature_difference": 0.0,
+          "count": 1000,
+          "phases": [
+            0.0
+          ],
+          "first_index": 35000,
+          "last_index": 35999,
+          "contiguous_block": true,
+          "unique_configurations": 1000,
+          "magnetization_mean": -0.0323984375,
+          "absolute_magnetization_mean": 0.96427734375,
+          "magnetization_std": 0.9638167735042712,
+          "fully_aligned_count": 0,
+          "open_correlation_mean": {
+            "1": 0.9401068548387097,
+            "2": 0.9317218749999999,
+            "4": 0.9300066964285714,
+            "8": 0.9293593750000001
+          }
+        },
+        {
+          "stored_temperature": 1.8,
+          "nearest_nominal_temperature_candidate": 1.8,
+          "temperature_difference": 0.0,
+          "count": 1000,
+          "phases": [
+            0.0
+          ],
+          "first_index": 34000,
+          "last_index": 34999,
+          "contiguous_block": true,
+          "unique_configurations": 1000,
+          "magnetization_mean": -0.00939453125,
+          "absolute_magnetization_mean": 0.9566328125,
+          "magnetization_std": 0.9566919477846214,
+          "fully_aligned_count": 0,
+          "open_correlation_mean": {
+            "1": 0.9297409274193549,
+            "2": 0.9184104166666667,
+            "4": 0.9153526785714285,
+            "8": 0.91519140625
+          }
+        },
+        {
+          "stored_temperature": 1.85,
+          "nearest_nominal_temperature_candidate": 1.85,
+          "temperature_difference": 0.0,
+          "count": 1000,
+          "phases": [
+            0.0
+          ],
+          "first_index": 33000,
+          "last_index": 33999,
+          "contiguous_block": true,
+          "unique_configurations": 1000,
+          "magnetization_mean": 0.011673828125,
+          "absolute_magnetization_mean": 0.948185546875,
+          "magnetization_std": 0.9482706380720815,
+          "fully_aligned_count": 0,
+          "open_correlation_mean": {
+            "1": 0.9178629032258064,
+            "2": 0.9034729166666666,
+            "4": 0.8994330357142858,
+            "8": 0.8991848958333333
+          }
+        },
+        {
+          "stored_temperature": 1.9,
+          "nearest_nominal_temperature_candidate": 1.9,
+          "temperature_difference": 0.0,
+          "count": 1000,
+          "phases": [
+            0.0
+          ],
+          "first_index": 32000,
+          "last_index": 32999,
+          "contiguous_block": true,
+          "unique_configurations": 1000,
+          "magnetization_mean": -0.0250390625,
+          "absolute_magnetization_mean": 0.93846484375,
+          "magnetization_std": 0.9383358936263593,
+          "fully_aligned_count": 0,
+          "open_correlation_mean": {
+            "1": 0.9049375,
+            "2": 0.8869677083333334,
+            "4": 0.8813872767857143,
+            "8": 0.88097265625
+          }
+        },
+        {
+          "stored_temperature": 1.95,
+          "nearest_nominal_temperature_candidate": 1.95,
+          "temperature_difference": 0.0,
+          "count": 1000,
+          "phases": [
+            0.0
+          ],
+          "first_index": 31000,
+          "last_index": 31999,
+          "contiguous_block": true,
+          "unique_configurations": 1000,
+          "magnetization_mean": -0.0291796875,
+          "absolute_magnetization_mean": 0.92633984375,
+          "magnetization_std": 0.9261365195500274,
+          "fully_aligned_count": 0,
+          "open_correlation_mean": {
+            "1": 0.8899747983870968,
+            "2": 0.8673072916666666,
+            "4": 0.8591216517857143,
+            "8": 0.8583138020833333
+          }
+        },
+        {
+          "stored_temperature": 2.0,
+          "nearest_nominal_temperature_candidate": 2.0,
+          "temperature_difference": 0.0,
+          "count": 1000,
+          "phases": [
+            0.0
+          ],
+          "first_index": 30000,
+          "last_index": 30999,
+          "contiguous_block": true,
+          "unique_configurations": 1000,
+          "magnetization_mean": 0.0108984375,
+          "absolute_magnetization_mean": 0.91097265625,
+          "magnetization_std": 0.9113019328238883,
+          "fully_aligned_count": 0,
+          "open_correlation_mean": {
+            "1": 0.8723719758064516,
+            "2": 0.8435333333333334,
+            "4": 0.8319319196428571,
+            "8": 0.829765625
+          }
+        },
+        {
+          "stored_temperature": 2.04,
+          "nearest_nominal_temperature_candidate": 2.05,
+          "temperature_difference": -0.01,
+          "count": 1000,
+          "phases": [
+            0.0
+          ],
+          "first_index": 29000,
+          "last_index": 29999,
+          "contiguous_block": true,
+          "unique_configurations": 1000,
+          "magnetization_mean": 0.04338671875,
+          "absolute_magnetization_mean": 0.891296875,
+          "magnetization_std": 0.8909425022655163,
+          "fully_aligned_count": 0,
+          "open_correlation_mean": {
+            "1": 0.8525846774193548,
+            "2": 0.8157072916666667,
+            "4": 0.7991573660714285,
+            "8": 0.7948736979166666
+          }
+        },
+        {
+          "stored_temperature": 2.1,
+          "nearest_nominal_temperature_candidate": 2.1,
+          "temperature_difference": 0.0,
+          "count": 1000,
+          "phases": [
+            0.0
+          ],
+          "first_index": 28000,
+          "last_index": 28999,
+          "contiguous_block": true,
+          "unique_configurations": 1000,
+          "magnetization_mean": 0.023908203125,
+          "absolute_magnetization_mean": 0.868892578125,
+          "magnetization_std": 0.8696394787639011,
+          "fully_aligned_count": 0,
+          "open_correlation_mean": {
+            "1": 0.8305735887096773,
+            "2": 0.7853635416666667,
+            "4": 0.7619598214285714,
+            "8": 0.7550247395833334
+          }
+        },
+        {
+          "stored_temperature": 2.15,
+          "nearest_nominal_temperature_candidate": 2.15,
+          "temperature_difference": 0.0,
+          "count": 1000,
+          "phases": [
+            0.0
+          ],
+          "first_index": 27000,
+          "last_index": 27999,
+          "contiguous_block": true,
+          "unique_configurations": 1000,
+          "magnetization_mean": -0.0037890625,
+          "absolute_magnetization_mean": 0.83632421875,
+          "magnetization_std": 0.8385334718923787,
+          "fully_aligned_count": 0,
+          "open_correlation_mean": {
+            "1": 0.8047570564516129,
+            "2": 0.747384375,
+            "4": 0.7148537946428571,
+            "8": 0.7031380208333333
+          }
+        },
+        {
+          "stored_temperature": 2.2,
+          "nearest_nominal_temperature_candidate": 2.2,
+          "temperature_difference": 0.0,
+          "count": 1000,
+          "phases": [
+            0.0
+          ],
+          "first_index": 26000,
+          "last_index": 26999,
+          "contiguous_block": true,
+          "unique_configurations": 1000,
+          "magnetization_mean": -0.0230625,
+          "absolute_magnetization_mean": 0.7865546875,
+          "magnetization_std": 0.7918981167545077,
+          "fully_aligned_count": 0,
+          "open_correlation_mean": {
+            "1": 0.7735131048387097,
+            "2": 0.7011906250000001,
+            "4": 0.6532890625,
+            "8": 0.6280559895833333
+          }
+        },
+        {
+          "stored_temperature": 2.25,
+          "nearest_nominal_temperature_candidate": 2.25,
+          "temperature_difference": 0.0,
+          "count": 1000,
+          "phases": [
+            0.0
+          ],
+          "first_index": 25000,
+          "last_index": 25999,
+          "contiguous_block": true,
+          "unique_configurations": 1000,
+          "magnetization_mean": -0.016015625,
+          "absolute_magnetization_mean": 0.6999921875,
+          "magnetization_std": 0.7167095857528757,
+          "fully_aligned_count": 0,
+          "open_correlation_mean": {
+            "1": 0.734319556451613,
+            "2": 0.6397458333333332,
+            "4": 0.5673549107142858,
+            "8": 0.521515625
+          }
+        },
+        {
+          "stored_temperature": 2.29,
+          "nearest_nominal_temperature_candidate": 2.3,
+          "temperature_difference": -0.01,
+          "count": 1000,
+          "phases": [
+            1.0
+          ],
+          "first_index": 24000,
+          "last_index": 24999,
+          "contiguous_block": true,
+          "unique_configurations": 1000,
+          "magnetization_mean": 0.005638671875,
+          "absolute_magnetization_mean": 0.570931640625,
+          "magnetization_std": 0.6061630917610573,
+          "fully_aligned_count": 0,
+          "open_correlation_mean": {
+            "1": 0.6892278225806452,
+            "2": 0.5680833333333334,
+            "4": 0.4632533482142857,
+            "8": 0.38301953125
+          }
+        },
+        {
+          "stored_temperature": 2.35,
+          "nearest_nominal_temperature_candidate": 2.35,
+          "temperature_difference": 0.0,
+          "count": 1000,
+          "phases": [
+            1.0
+          ],
+          "first_index": 23000,
+          "last_index": 23999,
+          "contiguous_block": true,
+          "unique_configurations": 1000,
+          "magnetization_mean": -0.007064453125,
+          "absolute_magnetization_mean": 0.426732421875,
+          "magnetization_std": 0.4790680098981329,
+          "fully_aligned_count": 0,
+          "open_correlation_mean": {
+            "1": 0.6438649193548388,
+            "2": 0.49613125,
+            "4": 0.3624799107142857,
+            "8": 0.25433072916666666
+          }
+        },
+        {
+          "stored_temperature": 2.4,
+          "nearest_nominal_temperature_candidate": 2.4,
+          "temperature_difference": 0.0,
+          "count": 1000,
+          "phases": [
+            1.0
+          ],
+          "first_index": 22000,
+          "last_index": 22999,
+          "contiguous_block": true,
+          "unique_configurations": 1000,
+          "magnetization_mean": 0.01204296875,
+          "absolute_magnetization_mean": 0.31600390625,
+          "magnetization_std": 0.3714934445158317,
+          "fully_aligned_count": 0,
+          "open_correlation_mean": {
+            "1": 0.6072620967741935,
+            "2": 0.44006979166666665,
+            "4": 0.2874017857142857,
+            "8": 0.16489192708333333
+          }
+        },
+        {
+          "stored_temperature": 2.45,
+          "nearest_nominal_temperature_candidate": 2.45,
+          "temperature_difference": 0.0,
+          "count": 1000,
+          "phases": [
+            1.0
+          ],
+          "first_index": 21000,
+          "last_index": 21999,
+          "contiguous_block": true,
+          "unique_configurations": 1000,
+          "magnetization_mean": -0.01470703125,
+          "absolute_magnetization_mean": 0.24341796875,
+          "magnetization_std": 0.2926765150558035,
+          "fully_aligned_count": 0,
+          "open_correlation_mean": {
+            "1": 0.5774284274193549,
+            "2": 0.3970208333333333,
+            "4": 0.233078125,
+            "8": 0.10733854166666668
+          }
+        },
+        {
+          "stored_temperature": 2.5,
+          "nearest_nominal_temperature_candidate": 2.5,
+          "temperature_difference": 0.0,
+          "count": 1000,
+          "phases": [
+            1.0
+          ],
+          "first_index": 20000,
+          "last_index": 20999,
+          "contiguous_block": true,
+          "unique_configurations": 1000,
+          "magnetization_mean": 0.007677734375,
+          "absolute_magnetization_mean": 0.204244140625,
+          "magnetization_std": 0.24938715961229055,
+          "fully_aligned_count": 0,
+          "open_correlation_mean": {
+            "1": 0.5517127016129032,
+            "2": 0.3622625,
+            "4": 0.19629910714285712,
+            "8": 0.07695703125
+          }
+        },
+        {
+          "stored_temperature": 2.54,
+          "nearest_nominal_temperature_candidate": 2.55,
+          "temperature_difference": -0.01,
+          "count": 1000,
+          "phases": [
+            1.0
+          ],
+          "first_index": 19000,
+          "last_index": 19999,
+          "contiguous_block": true,
+          "unique_configurations": 1000,
+          "magnetization_mean": 0.0090859375,
+          "absolute_magnetization_mean": 0.168328125,
+          "magnetization_std": 0.20592135881949306,
+          "fully_aligned_count": 0,
+          "open_correlation_mean": {
+            "1": 0.5338558467741936,
+            "2": 0.3376375,
+            "4": 0.16641852678571428,
+            "8": 0.05267447916666667
+          }
+        },
+        {
+          "stored_temperature": 2.6,
+          "nearest_nominal_temperature_candidate": 2.6,
+          "temperature_difference": 0.0,
+          "count": 1000,
+          "phases": [
+            1.0
+          ],
+          "first_index": 18000,
+          "last_index": 18999,
+          "contiguous_block": true,
+          "unique_configurations": 1000,
+          "magnetization_mean": -0.01291015625,
+          "absolute_magnetization_mean": 0.1527890625,
+          "magnetization_std": 0.1888347864771274,
+          "fully_aligned_count": 0,
+          "open_correlation_mean": {
+            "1": 0.5135493951612903,
+            "2": 0.31314270833333335,
+            "4": 0.14493080357142857,
+            "8": 0.04258854166666667
+          }
+        },
+        {
+          "stored_temperature": 2.65,
+          "nearest_nominal_temperature_candidate": 2.65,
+          "temperature_difference": 0.0,
+          "count": 1000,
+          "phases": [
+            1.0
+          ],
+          "first_index": 17000,
+          "last_index": 17999,
+          "contiguous_block": true,
+          "unique_configurations": 1000,
+          "magnetization_mean": -0.002462890625,
+          "absolute_magnetization_mean": 0.132248046875,
+          "magnetization_std": 0.1640265827383419,
+          "fully_aligned_count": 0,
+          "open_correlation_mean": {
+            "1": 0.4974808467741935,
+            "2": 0.2931385416666667,
+            "4": 0.12660156250000001,
+            "8": 0.03172005208333333
+          }
+        },
+        {
+          "stored_temperature": 2.7,
+          "nearest_nominal_temperature_candidate": 2.7,
+          "temperature_difference": 0.0,
+          "count": 1000,
+          "phases": [
+            1.0
+          ],
+          "first_index": 16000,
+          "last_index": 16999,
+          "contiguous_block": true,
+          "unique_configurations": 1000,
+          "magnetization_mean": 0.004693359375,
+          "absolute_magnetization_mean": 0.123388671875,
+          "magnetization_std": 0.15302702081720473,
+          "fully_aligned_count": 0,
+          "open_correlation_mean": {
+            "1": 0.48361693548387097,
+            "2": 0.274671875,
+            "4": 0.11106361607142858,
+            "8": 0.02323177083333333
+          }
+        },
+        {
+          "stored_temperature": 2.75,
+          "nearest_nominal_temperature_candidate": 2.75,
+          "temperature_difference": 0.0,
+          "count": 1000,
+          "phases": [
+            1.0
+          ],
+          "first_index": 15000,
+          "last_index": 15999,
+          "contiguous_block": true,
+          "unique_configurations": 1000,
+          "magnetization_mean": 0.001083984375,
+          "absolute_magnetization_mean": 0.114833984375,
+          "magnetization_std": 0.14285288934506077,
+          "fully_aligned_count": 0,
+          "open_correlation_mean": {
+            "1": 0.4664929435483871,
+            "2": 0.25623333333333337,
+            "4": 0.09824330357142856,
+            "8": 0.018707031250000002
+          }
+        },
+        {
+          "stored_temperature": 2.8,
+          "nearest_nominal_temperature_candidate": 2.8,
+          "temperature_difference": 0.0,
+          "count": 1000,
+          "phases": [
+            1.0
+          ],
+          "first_index": 14000,
+          "last_index": 14999,
+          "contiguous_block": true,
+          "unique_configurations": 1000,
+          "magnetization_mean": 0.003294921875,
+          "absolute_magnetization_mean": 0.102662109375,
+          "magnetization_std": 0.12784579535512355,
+          "fully_aligned_count": 0,
+          "open_correlation_mean": {
+            "1": 0.4533508064516129,
+            "2": 0.24145,
+            "4": 0.0855580357142857,
+            "8": 0.01392578125
+          }
+        },
+        {
+          "stored_temperature": 2.85,
+          "nearest_nominal_temperature_candidate": 2.85,
+          "temperature_difference": 0.0,
+          "count": 1000,
+          "phases": [
+            1.0
+          ],
+          "first_index": 13000,
+          "last_index": 13999,
+          "contiguous_block": true,
+          "unique_configurations": 1000,
+          "magnetization_mean": -0.00454296875,
+          "absolute_magnetization_mean": 0.101859375,
+          "magnetization_std": 0.12662508284631036,
+          "fully_aligned_count": 0,
+          "open_correlation_mean": {
+            "1": 0.4423397177419355,
+            "2": 0.22943854166666666,
+            "4": 0.077,
+            "8": 0.01208203125
+          }
+        },
+        {
+          "stored_temperature": 2.9,
+          "nearest_nominal_temperature_candidate": 2.9,
+          "temperature_difference": 0.0,
+          "count": 1000,
+          "phases": [
+            1.0
+          ],
+          "first_index": 12000,
+          "last_index": 12999,
+          "contiguous_block": true,
+          "unique_configurations": 1000,
+          "magnetization_mean": -0.001111328125,
+          "absolute_magnetization_mean": 0.097064453125,
+          "magnetization_std": 0.12063312149774132,
+          "fully_aligned_count": 0,
+          "open_correlation_mean": {
+            "1": 0.4306754032258065,
+            "2": 0.21763749999999998,
+            "4": 0.07005915178571429,
+            "8": 0.008641927083333332
+          }
+        },
+        {
+          "stored_temperature": 2.95,
+          "nearest_nominal_temperature_candidate": 2.95,
+          "temperature_difference": 0.0,
+          "count": 1000,
+          "phases": [
+            1.0
+          ],
+          "first_index": 11000,
+          "last_index": 11999,
+          "contiguous_block": true,
+          "unique_configurations": 1000,
+          "magnetization_mean": -0.0037265625,
+          "absolute_magnetization_mean": 0.08699609375,
+          "magnetization_std": 0.11041396769745807,
+          "fully_aligned_count": 0,
+          "open_correlation_mean": {
+            "1": 0.41895967741935486,
+            "2": 0.2031375,
+            "4": 0.06031026785714285,
+            "8": 0.005623697916666667
+          }
+        },
+        {
+          "stored_temperature": 3.0,
+          "nearest_nominal_temperature_candidate": 3.0,
+          "temperature_difference": 0.0,
+          "count": 1000,
+          "phases": [
+            1.0
+          ],
+          "first_index": 10000,
+          "last_index": 10999,
+          "contiguous_block": true,
+          "unique_configurations": 1000,
+          "magnetization_mean": 0.004201171875,
+          "absolute_magnetization_mean": 0.083939453125,
+          "magnetization_std": 0.10421385607345587,
+          "fully_aligned_count": 0,
+          "open_correlation_mean": {
+            "1": 0.40922983870967744,
+            "2": 0.19406354166666664,
+            "4": 0.05566183035714285,
+            "8": 0.006395833333333333
+          }
+        },
+        {
+          "stored_temperature": 3.05,
+          "nearest_nominal_temperature_candidate": 3.05,
+          "temperature_difference": 0.0,
+          "count": 1000,
+          "phases": [
+            1.0
+          ],
+          "first_index": 9000,
+          "last_index": 9999,
+          "contiguous_block": true,
+          "unique_configurations": 1000,
+          "magnetization_mean": 0.00109375,
+          "absolute_magnetization_mean": 0.08009765625,
+          "magnetization_std": 0.10030848414858785,
+          "fully_aligned_count": 0,
+          "open_correlation_mean": {
+            "1": 0.3982903225806452,
+            "2": 0.18350208333333334,
+            "4": 0.049717633928571425,
+            "8": 0.003932291666666666
+          }
+        },
+        {
+          "stored_temperature": 3.1,
+          "nearest_nominal_temperature_candidate": 3.1,
+          "temperature_difference": 0.0,
+          "count": 1000,
+          "phases": [
+            1.0
+          ],
+          "first_index": 8000,
+          "last_index": 8999,
+          "contiguous_block": true,
+          "unique_configurations": 1000,
+          "magnetization_mean": 0.00233203125,
+          "absolute_magnetization_mean": 0.07997265625,
+          "magnetization_std": 0.10003360877790943,
+          "fully_aligned_count": 0,
+          "open_correlation_mean": {
+            "1": 0.3899576612903226,
+            "2": 0.17475208333333334,
+            "4": 0.046214285714285715,
+            "8": 0.0056614583333333334
+          }
+        },
+        {
+          "stored_temperature": 3.15,
+          "nearest_nominal_temperature_candidate": 3.15,
+          "temperature_difference": 0.0,
+          "count": 1000,
+          "phases": [
+            1.0
+          ],
+          "first_index": 7000,
+          "last_index": 7999,
+          "contiguous_block": true,
+          "unique_configurations": 1000,
+          "magnetization_mean": -0.000619140625,
+          "absolute_magnetization_mean": 0.071505859375,
+          "magnetization_std": 0.09037315387871601,
+          "fully_aligned_count": 0,
+          "open_correlation_mean": {
+            "1": 0.38077318548387096,
+            "2": 0.16612604166666667,
+            "4": 0.03732142857142857,
+            "8": 0.002490885416666667
+          }
+        },
+        {
+          "stored_temperature": 3.2,
+          "nearest_nominal_temperature_candidate": 3.2,
+          "temperature_difference": 0.0,
+          "count": 1000,
+          "phases": [
+            1.0
+          ],
+          "first_index": 6000,
+          "last_index": 6999,
+          "contiguous_block": true,
+          "unique_configurations": 1000,
+          "magnetization_mean": -0.0051484375,
+          "absolute_magnetization_mean": 0.07365625,
+          "magnetization_std": 0.09233150299498272,
+          "fully_aligned_count": 0,
+          "open_correlation_mean": {
+            "1": 0.3725745967741935,
+            "2": 0.15900208333333332,
+            "4": 0.036411830357142856,
+            "8": 0.002928385416666667
+          }
+        },
+        {
+          "stored_temperature": 3.25,
+          "nearest_nominal_temperature_candidate": 3.25,
+          "temperature_difference": 0.0,
+          "count": 1000,
+          "phases": [
+            1.0
+          ],
+          "first_index": 5000,
+          "last_index": 5999,
+          "contiguous_block": true,
+          "unique_configurations": 1000,
+          "magnetization_mean": -0.001615234375,
+          "absolute_magnetization_mean": 0.068388671875,
+          "magnetization_std": 0.0865618978210877,
+          "fully_aligned_count": 0,
+          "open_correlation_mean": {
+            "1": 0.36344354838709675,
+            "2": 0.151009375,
+            "4": 0.03214397321428571,
+            "8": 0.0023098958333333335
+          }
+        },
+        {
+          "stored_temperature": 3.3,
+          "nearest_nominal_temperature_candidate": 3.3,
+          "temperature_difference": 0.0,
+          "count": 1000,
+          "phases": [
+            1.0
+          ],
+          "first_index": 4000,
+          "last_index": 4999,
+          "contiguous_block": true,
+          "unique_configurations": 1000,
+          "magnetization_mean": 0.001931640625,
+          "absolute_magnetization_mean": 0.068349609375,
+          "magnetization_std": 0.08545230751113904,
+          "fully_aligned_count": 0,
+          "open_correlation_mean": {
+            "1": 0.35766733870967743,
+            "2": 0.14537604166666668,
+            "4": 0.030387276785714287,
+            "8": 0.0009023437499999999
+          }
+        },
+        {
+          "stored_temperature": 3.35,
+          "nearest_nominal_temperature_candidate": 3.35,
+          "temperature_difference": 0.0,
+          "count": 1000,
+          "phases": [
+            1.0
+          ],
+          "first_index": 3000,
+          "last_index": 3999,
+          "contiguous_block": true,
+          "unique_configurations": 1000,
+          "magnetization_mean": -0.0002109375,
+          "absolute_magnetization_mean": 0.0677734375,
+          "magnetization_std": 0.08522266475469202,
+          "fully_aligned_count": 0,
+          "open_correlation_mean": {
+            "1": 0.3497973790322581,
+            "2": 0.13836666666666667,
+            "4": 0.027608258928571428,
+            "8": 0.0019075520833333334
+          }
+        },
+        {
+          "stored_temperature": 3.4,
+          "nearest_nominal_temperature_candidate": 3.4,
+          "temperature_difference": 0.0,
+          "count": 1000,
+          "phases": [
+            1.0
+          ],
+          "first_index": 2000,
+          "last_index": 2999,
+          "contiguous_block": true,
+          "unique_configurations": 1000,
+          "magnetization_mean": 0.00537890625,
+          "absolute_magnetization_mean": 0.06709765625,
+          "magnetization_std": 0.08385221896798255,
+          "fully_aligned_count": 0,
+          "open_correlation_mean": {
+            "1": 0.34246875,
+            "2": 0.13433541666666665,
+            "4": 0.02567745535714286,
+            "8": 0.0028346354166666667
+          }
+        },
+        {
+          "stored_temperature": 3.45,
+          "nearest_nominal_temperature_candidate": 3.45,
+          "temperature_difference": 0.0,
+          "count": 1000,
+          "phases": [
+            1.0
+          ],
+          "first_index": 1000,
+          "last_index": 1999,
+          "contiguous_block": true,
+          "unique_configurations": 1000,
+          "magnetization_mean": 0.001447265625,
+          "absolute_magnetization_mean": 0.065748046875,
+          "magnetization_std": 0.08160613241807312,
+          "fully_aligned_count": 0,
+          "open_correlation_mean": {
+            "1": 0.3368266129032258,
+            "2": 0.128384375,
+            "4": 0.021613839285714285,
+            "8": 0.0015065104166666666
+          }
+        },
+        {
+          "stored_temperature": 3.5,
+          "nearest_nominal_temperature_candidate": 3.5,
+          "temperature_difference": 0.0,
+          "count": 1000,
+          "phases": [
+            1.0
+          ],
+          "first_index": 0,
+          "last_index": 999,
+          "contiguous_block": true,
+          "unique_configurations": 1000,
+          "magnetization_mean": 0.004572265625,
+          "absolute_magnetization_mean": 0.062447265625,
+          "magnetization_std": 0.07756608468747082,
+          "fully_aligned_count": 0,
+          "open_correlation_mean": {
+            "1": 0.3298810483870968,
+            "2": 0.124071875,
+            "4": 0.019427455357142857,
+            "8": 0.0021874999999999998
+          }
+        }
+      ]
+    },
+    "named_test": {
+      "files": {
+        "ising-test-32x32.npy": {
+          "bytes": 52224128,
+          "sha256": "fa8855005b4746338bf9dc896798e583f1a205d06e27ff4e284e4a70a90bbccb"
+        },
+        "ising-test-32x32-lbl.npy": {
+          "bytes": 816128,
+          "sha256": "068af5385d56ccac9f5a6e2cd4a7c8fbb7fc53bb4a19454a7098624cabba3bc9"
+        }
+      },
+      "snapshot_shape": [
+        51000,
+        32,
+        32
+      ],
+      "snapshot_dtype": "int8",
+      "label_shape": [
+        51000,
+        2
+      ],
+      "label_dtype": "float64",
+      "spin_values": [
+        0,
+        1
+      ],
+      "finite": true,
+      "unique_configurations": 47476,
+      "duplicate_excess_samples": 3524,
+      "samples_in_repeated_groups": 4139,
+      "largest_duplicate_group": 1347,
+      "adjacent_identical_pairs": 844,
+      "by_temperature": [
+        {
+          "stored_temperature": 1.0,
+          "nearest_nominal_temperature_candidate": 1.0,
+          "temperature_difference": 0.0,
+          "count": 1000,
+          "phases": [
+            0.0
+          ],
+          "first_index": 50000,
+          "last_index": 50999,
+          "contiguous_block": true,
+          "unique_configurations": 275
+        },
+        {
+          "stored_temperature": 1.05,
+          "nearest_nominal_temperature_candidate": 1.05,
+          "temperature_difference": 0.0,
+          "count": 1000,
+          "phases": [
+            0.0
+          ],
+          "first_index": 49000,
+          "last_index": 49999,
+          "contiguous_block": true,
+          "unique_configurations": 404
+        },
+        {
+          "stored_temperature": 1.1,
+          "nearest_nominal_temperature_candidate": 1.1,
+          "temperature_difference": 0.0,
+          "count": 1000,
+          "phases": [
+            0.0
+          ],
+          "first_index": 48000,
+          "last_index": 48999,
+          "contiguous_block": true,
+          "unique_configurations": 503
+        },
+        {
+          "stored_temperature": 1.14,
+          "nearest_nominal_temperature_candidate": 1.15,
+          "temperature_difference": -0.01,
+          "count": 1000,
+          "phases": [
+            0.0
+          ],
+          "first_index": 47000,
+          "last_index": 47999,
+          "contiguous_block": true,
+          "unique_configurations": 646
+        },
+        {
+          "stored_temperature": 1.2,
+          "nearest_nominal_temperature_candidate": 1.2,
+          "temperature_difference": 0.0,
+          "count": 1000,
+          "phases": [
+            0.0
+          ],
+          "first_index": 46000,
+          "last_index": 46999,
+          "contiguous_block": true,
+          "unique_configurations": 733
+        },
+        {
+          "stored_temperature": 1.25,
+          "nearest_nominal_temperature_candidate": 1.25,
+          "temperature_difference": 0.0,
+          "count": 1000,
+          "phases": [
+            0.0
+          ],
+          "first_index": 45000,
+          "last_index": 45999,
+          "contiguous_block": true,
+          "unique_configurations": 826
+        },
+        {
+          "stored_temperature": 1.3,
+          "nearest_nominal_temperature_candidate": 1.3,
+          "temperature_difference": 0.0,
+          "count": 1000,
+          "phases": [
+            0.0
+          ],
+          "first_index": 44000,
+          "last_index": 44999,
+          "contiguous_block": true,
+          "unique_configurations": 912
+        },
+        {
+          "stored_temperature": 1.35,
+          "nearest_nominal_temperature_candidate": 1.35,
+          "temperature_difference": 0.0,
+          "count": 1000,
+          "phases": [
+            0.0
+          ],
+          "first_index": 43000,
+          "last_index": 43999,
+          "contiguous_block": true,
+          "unique_configurations": 947
+        },
+        {
+          "stored_temperature": 1.4,
+          "nearest_nominal_temperature_candidate": 1.4,
+          "temperature_difference": 0.0,
+          "count": 1000,
+          "phases": [
+            0.0
+          ],
+          "first_index": 42000,
+          "last_index": 42999,
+          "contiguous_block": true,
+          "unique_configurations": 981
+        },
+        {
+          "stored_temperature": 1.45,
+          "nearest_nominal_temperature_candidate": 1.45,
+          "temperature_difference": 0.0,
+          "count": 1000,
+          "phases": [
+            0.0
+          ],
+          "first_index": 41000,
+          "last_index": 41999,
+          "contiguous_block": true,
+          "unique_configurations": 996
+        },
+        {
+          "stored_temperature": 1.5,
+          "nearest_nominal_temperature_candidate": 1.5,
+          "temperature_difference": 0.0,
+          "count": 1000,
+          "phases": [
+            0.0
+          ],
+          "first_index": 40000,
+          "last_index": 40999,
+          "contiguous_block": true,
+          "unique_configurations": 999
+        },
+        {
+          "stored_temperature": 1.55,
+          "nearest_nominal_temperature_candidate": 1.55,
+          "temperature_difference": 0.0,
+          "count": 1000,
+          "phases": [
+            0.0
+          ],
+          "first_index": 39000,
+          "last_index": 39999,
+          "contiguous_block": true,
+          "unique_configurations": 1000
+        },
+        {
+          "stored_temperature": 1.6,
+          "nearest_nominal_temperature_candidate": 1.6,
+          "temperature_difference": 0.0,
+          "count": 1000,
+          "phases": [
+            0.0
+          ],
+          "first_index": 38000,
+          "last_index": 38999,
+          "contiguous_block": true,
+          "unique_configurations": 1000
+        },
+        {
+          "stored_temperature": 1.65,
+          "nearest_nominal_temperature_candidate": 1.65,
+          "temperature_difference": 0.0,
+          "count": 1000,
+          "phases": [
+            0.0
+          ],
+          "first_index": 37000,
+          "last_index": 37999,
+          "contiguous_block": true,
+          "unique_configurations": 1000
+        },
+        {
+          "stored_temperature": 1.7,
+          "nearest_nominal_temperature_candidate": 1.7,
+          "temperature_difference": 0.0,
+          "count": 1000,
+          "phases": [
+            0.0
+          ],
+          "first_index": 36000,
+          "last_index": 36999,
+          "contiguous_block": true,
+          "unique_configurations": 1000
+        },
+        {
+          "stored_temperature": 1.75,
+          "nearest_nominal_temperature_candidate": 1.75,
+          "temperature_difference": 0.0,
+          "count": 1000,
+          "phases": [
+            0.0
+          ],
+          "first_index": 35000,
+          "last_index": 35999,
+          "contiguous_block": true,
+          "unique_configurations": 1000
+        },
+        {
+          "stored_temperature": 1.8,
+          "nearest_nominal_temperature_candidate": 1.8,
+          "temperature_difference": 0.0,
+          "count": 1000,
+          "phases": [
+            0.0
+          ],
+          "first_index": 34000,
+          "last_index": 34999,
+          "contiguous_block": true,
+          "unique_configurations": 1000
+        },
+        {
+          "stored_temperature": 1.85,
+          "nearest_nominal_temperature_candidate": 1.85,
+          "temperature_difference": 0.0,
+          "count": 1000,
+          "phases": [
+            0.0
+          ],
+          "first_index": 33000,
+          "last_index": 33999,
+          "contiguous_block": true,
+          "unique_configurations": 1000
+        },
+        {
+          "stored_temperature": 1.9,
+          "nearest_nominal_temperature_candidate": 1.9,
+          "temperature_difference": 0.0,
+          "count": 1000,
+          "phases": [
+            0.0
+          ],
+          "first_index": 32000,
+          "last_index": 32999,
+          "contiguous_block": true,
+          "unique_configurations": 1000
+        },
+        {
+          "stored_temperature": 1.95,
+          "nearest_nominal_temperature_candidate": 1.95,
+          "temperature_difference": 0.0,
+          "count": 1000,
+          "phases": [
+            0.0
+          ],
+          "first_index": 31000,
+          "last_index": 31999,
+          "contiguous_block": true,
+          "unique_configurations": 1000
+        },
+        {
+          "stored_temperature": 2.0,
+          "nearest_nominal_temperature_candidate": 2.0,
+          "temperature_difference": 0.0,
+          "count": 1000,
+          "phases": [
+            0.0
+          ],
+          "first_index": 30000,
+          "last_index": 30999,
+          "contiguous_block": true,
+          "unique_configurations": 1000
+        },
+        {
+          "stored_temperature": 2.04,
+          "nearest_nominal_temperature_candidate": 2.05,
+          "temperature_difference": -0.01,
+          "count": 1000,
+          "phases": [
+            0.0
+          ],
+          "first_index": 29000,
+          "last_index": 29999,
+          "contiguous_block": true,
+          "unique_configurations": 1000
+        },
+        {
+          "stored_temperature": 2.1,
+          "nearest_nominal_temperature_candidate": 2.1,
+          "temperature_difference": 0.0,
+          "count": 1000,
+          "phases": [
+            0.0
+          ],
+          "first_index": 28000,
+          "last_index": 28999,
+          "contiguous_block": true,
+          "unique_configurations": 1000
+        },
+        {
+          "stored_temperature": 2.15,
+          "nearest_nominal_temperature_candidate": 2.15,
+          "temperature_difference": 0.0,
+          "count": 1000,
+          "phases": [
+            0.0
+          ],
+          "first_index": 27000,
+          "last_index": 27999,
+          "contiguous_block": true,
+          "unique_configurations": 1000
+        },
+        {
+          "stored_temperature": 2.2,
+          "nearest_nominal_temperature_candidate": 2.2,
+          "temperature_difference": 0.0,
+          "count": 1000,
+          "phases": [
+            0.0
+          ],
+          "first_index": 26000,
+          "last_index": 26999,
+          "contiguous_block": true,
+          "unique_configurations": 1000
+        },
+        {
+          "stored_temperature": 2.25,
+          "nearest_nominal_temperature_candidate": 2.25,
+          "temperature_difference": 0.0,
+          "count": 1000,
+          "phases": [
+            0.0
+          ],
+          "first_index": 25000,
+          "last_index": 25999,
+          "contiguous_block": true,
+          "unique_configurations": 1000
+        },
+        {
+          "stored_temperature": 2.29,
+          "nearest_nominal_temperature_candidate": 2.3,
+          "temperature_difference": -0.01,
+          "count": 1000,
+          "phases": [
+            1.0
+          ],
+          "first_index": 24000,
+          "last_index": 24999,
+          "contiguous_block": true,
+          "unique_configurations": 1000
+        },
+        {
+          "stored_temperature": 2.35,
+          "nearest_nominal_temperature_candidate": 2.35,
+          "temperature_difference": 0.0,
+          "count": 1000,
+          "phases": [
+            1.0
+          ],
+          "first_index": 23000,
+          "last_index": 23999,
+          "contiguous_block": true,
+          "unique_configurations": 1000
+        },
+        {
+          "stored_temperature": 2.4,
+          "nearest_nominal_temperature_candidate": 2.4,
+          "temperature_difference": 0.0,
+          "count": 1000,
+          "phases": [
+            1.0
+          ],
+          "first_index": 22000,
+          "last_index": 22999,
+          "contiguous_block": true,
+          "unique_configurations": 1000
+        },
+        {
+          "stored_temperature": 2.45,
+          "nearest_nominal_temperature_candidate": 2.45,
+          "temperature_difference": 0.0,
+          "count": 1000,
+          "phases": [
+            1.0
+          ],
+          "first_index": 21000,
+          "last_index": 21999,
+          "contiguous_block": true,
+          "unique_configurations": 1000
+        },
+        {
+          "stored_temperature": 2.5,
+          "nearest_nominal_temperature_candidate": 2.5,
+          "temperature_difference": 0.0,
+          "count": 1000,
+          "phases": [
+            1.0
+          ],
+          "first_index": 20000,
+          "last_index": 20999,
+          "contiguous_block": true,
+          "unique_configurations": 1000
+        },
+        {
+          "stored_temperature": 2.54,
+          "nearest_nominal_temperature_candidate": 2.55,
+          "temperature_difference": -0.01,
+          "count": 1000,
+          "phases": [
+            1.0
+          ],
+          "first_index": 19000,
+          "last_index": 19999,
+          "contiguous_block": true,
+          "unique_configurations": 1000
+        },
+        {
+          "stored_temperature": 2.6,
+          "nearest_nominal_temperature_candidate": 2.6,
+          "temperature_difference": 0.0,
+          "count": 1000,
+          "phases": [
+            1.0
+          ],
+          "first_index": 18000,
+          "last_index": 18999,
+          "contiguous_block": true,
+          "unique_configurations": 1000
+        },
+        {
+          "stored_temperature": 2.65,
+          "nearest_nominal_temperature_candidate": 2.65,
+          "temperature_difference": 0.0,
+          "count": 1000,
+          "phases": [
+            1.0
+          ],
+          "first_index": 17000,
+          "last_index": 17999,
+          "contiguous_block": true,
+          "unique_configurations": 1000
+        },
+        {
+          "stored_temperature": 2.7,
+          "nearest_nominal_temperature_candidate": 2.7,
+          "temperature_difference": 0.0,
+          "count": 1000,
+          "phases": [
+            1.0
+          ],
+          "first_index": 16000,
+          "last_index": 16999,
+          "contiguous_block": true,
+          "unique_configurations": 1000
+        },
+        {
+          "stored_temperature": 2.75,
+          "nearest_nominal_temperature_candidate": 2.75,
+          "temperature_difference": 0.0,
+          "count": 1000,
+          "phases": [
+            1.0
+          ],
+          "first_index": 15000,
+          "last_index": 15999,
+          "contiguous_block": true,
+          "unique_configurations": 1000
+        },
+        {
+          "stored_temperature": 2.8,
+          "nearest_nominal_temperature_candidate": 2.8,
+          "temperature_difference": 0.0,
+          "count": 1000,
+          "phases": [
+            1.0
+          ],
+          "first_index": 14000,
+          "last_index": 14999,
+          "contiguous_block": true,
+          "unique_configurations": 1000
+        },
+        {
+          "stored_temperature": 2.85,
+          "nearest_nominal_temperature_candidate": 2.85,
+          "temperature_difference": 0.0,
+          "count": 1000,
+          "phases": [
+            1.0
+          ],
+          "first_index": 13000,
+          "last_index": 13999,
+          "contiguous_block": true,
+          "unique_configurations": 1000
+        },
+        {
+          "stored_temperature": 2.9,
+          "nearest_nominal_temperature_candidate": 2.9,
+          "temperature_difference": 0.0,
+          "count": 1000,
+          "phases": [
+            1.0
+          ],
+          "first_index": 12000,
+          "last_index": 12999,
+          "contiguous_block": true,
+          "unique_configurations": 1000
+        },
+        {
+          "stored_temperature": 2.95,
+          "nearest_nominal_temperature_candidate": 2.95,
+          "temperature_difference": 0.0,
+          "count": 1000,
+          "phases": [
+            1.0
+          ],
+          "first_index": 11000,
+          "last_index": 11999,
+          "contiguous_block": true,
+          "unique_configurations": 1000
+        },
+        {
+          "stored_temperature": 3.0,
+          "nearest_nominal_temperature_candidate": 3.0,
+          "temperature_difference": 0.0,
+          "count": 1000,
+          "phases": [
+            1.0
+          ],
+          "first_index": 10000,
+          "last_index": 10999,
+          "contiguous_block": true,
+          "unique_configurations": 1000
+        },
+        {
+          "stored_temperature": 3.05,
+          "nearest_nominal_temperature_candidate": 3.05,
+          "temperature_difference": 0.0,
+          "count": 1000,
+          "phases": [
+            1.0
+          ],
+          "first_index": 9000,
+          "last_index": 9999,
+          "contiguous_block": true,
+          "unique_configurations": 1000
+        },
+        {
+          "stored_temperature": 3.1,
+          "nearest_nominal_temperature_candidate": 3.1,
+          "temperature_difference": 0.0,
+          "count": 1000,
+          "phases": [
+            1.0
+          ],
+          "first_index": 8000,
+          "last_index": 8999,
+          "contiguous_block": true,
+          "unique_configurations": 1000
+        },
+        {
+          "stored_temperature": 3.15,
+          "nearest_nominal_temperature_candidate": 3.15,
+          "temperature_difference": 0.0,
+          "count": 1000,
+          "phases": [
+            1.0
+          ],
+          "first_index": 7000,
+          "last_index": 7999,
+          "contiguous_block": true,
+          "unique_configurations": 1000
+        },
+        {
+          "stored_temperature": 3.2,
+          "nearest_nominal_temperature_candidate": 3.2,
+          "temperature_difference": 0.0,
+          "count": 1000,
+          "phases": [
+            1.0
+          ],
+          "first_index": 6000,
+          "last_index": 6999,
+          "contiguous_block": true,
+          "unique_configurations": 1000
+        },
+        {
+          "stored_temperature": 3.25,
+          "nearest_nominal_temperature_candidate": 3.25,
+          "temperature_difference": 0.0,
+          "count": 1000,
+          "phases": [
+            1.0
+          ],
+          "first_index": 5000,
+          "last_index": 5999,
+          "contiguous_block": true,
+          "unique_configurations": 1000
+        },
+        {
+          "stored_temperature": 3.3,
+          "nearest_nominal_temperature_candidate": 3.3,
+          "temperature_difference": 0.0,
+          "count": 1000,
+          "phases": [
+            1.0
+          ],
+          "first_index": 4000,
+          "last_index": 4999,
+          "contiguous_block": true,
+          "unique_configurations": 1000
+        },
+        {
+          "stored_temperature": 3.35,
+          "nearest_nominal_temperature_candidate": 3.35,
+          "temperature_difference": 0.0,
+          "count": 1000,
+          "phases": [
+            1.0
+          ],
+          "first_index": 3000,
+          "last_index": 3999,
+          "contiguous_block": true,
+          "unique_configurations": 1000
+        },
+        {
+          "stored_temperature": 3.4,
+          "nearest_nominal_temperature_candidate": 3.4,
+          "temperature_difference": 0.0,
+          "count": 1000,
+          "phases": [
+            1.0
+          ],
+          "first_index": 2000,
+          "last_index": 2999,
+          "contiguous_block": true,
+          "unique_configurations": 1000
+        },
+        {
+          "stored_temperature": 3.45,
+          "nearest_nominal_temperature_candidate": 3.45,
+          "temperature_difference": 0.0,
+          "count": 1000,
+          "phases": [
+            1.0
+          ],
+          "first_index": 1000,
+          "last_index": 1999,
+          "contiguous_block": true,
+          "unique_configurations": 1000
+        },
+        {
+          "stored_temperature": 3.5,
+          "nearest_nominal_temperature_candidate": 3.5,
+          "temperature_difference": 0.0,
+          "count": 1000,
+          "phases": [
+            1.0
+          ],
+          "first_index": 0,
+          "last_index": 999,
+          "contiguous_block": true,
+          "unique_configurations": 1000
+        }
+      ]
+    }
+  },
+  "split_status": "Not created. v1.1 plans base 70/30 and the entire named test source; overlap resolution pending.",
+  "label_alignment_status": "Matching row counts and temperature/phase blocks verified; physical provenance of each row is unverified.",
+  "cross_file": {
+    "labels_identical": true,
+    "same_index_identical_configurations": 593,
+    "shared_unique_configurations": 964,
+    "base_samples_matching_test": 4228,
+    "test_samples_matching_base": 4245,
+    "combined_unique_configurations": 93967,
+    "configurations_at_multiple_stored_temperatures": 1281
+  }
+}

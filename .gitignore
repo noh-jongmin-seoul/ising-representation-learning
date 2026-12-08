@@ -1,0 +1,13 @@
+# Dataset archives, extracted originals, derived arrays, and split indices.
+/data/raw/*
+!/data/raw/.gitkeep
+/data/processed/*
+!/data/processed/.gitkeep
+/data/splits/*
+!/data/splits/.gitkeep
+
+# macOS folder metadata.
+.DS_Store
+
+# Local research design document.
+/research_design_specification.md
