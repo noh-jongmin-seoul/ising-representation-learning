@@ -3,7 +3,7 @@
   "numpy_version": "2.4.1",
   "source_documentation": "https://github.com/quantumdata/docs/blob/master/ising.md",
   "archive_md5_verified": false,
-  "archive_md5_note": "Original tar.gz is absent; per-file SHA-256 is a local fingerprint, not provider verification.",
+  "archive_md5_note": "Array audit only. See dataset_manifest.json for separate release verification.",
   "unresolved": [
     "boundary conditions",
     "generator and chain IDs",
@@ -1921,7 +1921,7 @@
       ]
     }
   },
-  "split_status": "Not created. v1.1 plans base 70/30 and the entire named test source; overlap resolution pending.",
+  "split_status": "Array audit creates no split. See split_policy.json for the v1.1 grouping decision.",
   "label_alignment_status": "Matching row counts and temperature/phase blocks verified; physical provenance of each row is unverified.",
   "cross_file": {
     "labels_identical": true,

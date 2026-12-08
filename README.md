@@ -26,7 +26,7 @@ Notebook에서는 프로젝트의 `.venv/bin/python` 또는 해당 환경의 **P
 
 ## 공통 설정과 재현성
 
-[연구 작업 계획](research_workflow.md)에 따라 `ising.utils.config.load_config()`가 [공통 설정](configs/base.yaml)을 읽는다. 분할 정책과 CNN 패딩은 미정이며 배치 크기와 epoch 수는 파일럿에서 검증한다. `resolve_device("auto")`는 MPS를 사용할 수 있으면 MPS를, 그 외에는 CPU를 선택한다.
+[연구 작업 계획](research_workflow.md)에 따라 `ising.utils.config.load_config()`가 [공통 설정](configs/base.yaml)을 읽는다. [분할 정책](data/metadata/split_policy.json)과 경계 미확인 시의 open 상관함수 및 zero padding을 적용하며 배치 크기와 epoch 수는 파일럿에서 검증한다. `resolve_device("auto")`는 MPS를 사용할 수 있으면 MPS를, 그 외에는 CPU를 선택한다.
 
 - 분할에는 `split_rng(config["split"]["seed"])`로 생성한 NumPy PCG64를 사용한다.
 - `with model_init_rng(seed):` 안에서 CPU 모델 생성과 가중치 초기화를 마친 뒤 학습 장비로 옮긴다.

@@ -1,0 +1,378 @@
+{
+  "spec_version": "v1.1",
+  "seed": 42,
+  "numpy": "2.4.1",
+  "rng": "PCG64",
+  "policy_sha256": "3e5751026c1bb0660d6c87baabcaa6a7c6217225a381b0b67865007b21d7119e",
+  "source_sha256": {
+    "ising-32x32-lbl.npy": "068af5385d56ccac9f5a6e2cd4a7c8fbb7fc53bb4a19454a7098624cabba3bc9",
+    "ising-32x32.npy": "ce7a036e925b0769a607c935e0d0c73d59ad8ca3efb3962e385f63ed6e86e901",
+    "ising-test-32x32-lbl.npy": "068af5385d56ccac9f5a6e2cd4a7c8fbb7fc53bb4a19454a7098624cabba3bc9",
+    "ising-test-32x32.npy": "fa8855005b4746338bf9dc896798e583f1a205d06e27ff4e284e4a70a90bbccb"
+  },
+  "stratification": "stored_temperature",
+  "boundary": "open",
+  "distances": [
+    1,
+    2,
+    4,
+    8
+  ],
+  "algorithm": "v1.1-B: zero then one by ascending temperature, shuffled sorted duplicate keys, then shuffled singletons per ascending temperature. Sorted zero-based source rows.",
+  "test_access": "2026-12-09: source hashes, row count, exact overlaps and full indices only",
+  "artifacts": {
+    "processed/base_observables.npy": {
+      "sha256": "ac4efa8d13e9fb6a832a0adb1ef9703f37b33bf9634b7ee1e4dd88b217165f86",
+      "shape": [
+        51000,
+        6
+      ],
+      "dtype": "float32"
+    },
+    "processed/base_spins.npy": {
+      "sha256": "bc8b241084ecd5728f21c574cbb4ad275d41174ae38a1a7720cfee1c5fd1c7f5",
+      "shape": [
+        51000,
+        1,
+        32,
+        32
+      ],
+      "dtype": "float32"
+    },
+    "splits/test.npy": {
+      "sha256": "071e74d9804385c10a59cf54489400a03546c633e0cf0c64e53a99016023c5ed",
+      "shape": [
+        51000
+      ],
+      "dtype": "int64"
+    },
+    "splits/train.npy": {
+      "sha256": "6939e7f689e11494fe661dd83fb81fa1d2aa566d71141a338d0db017ca53b31d",
+      "shape": [
+        35700
+      ],
+      "dtype": "int64"
+    },
+    "splits/validation.npy": {
+      "sha256": "f627c8738335e09471fc4985a624e583e6ccb11b891b82376ecd4fd6a8988bf3",
+      "shape": [
+        15300
+      ],
+      "dtype": "int64"
+    }
+  },
+  "splits": {
+    "train": {
+      "source": "ising-32x32.npy",
+      "labels": "ising-32x32-lbl.npy",
+      "rows": 35700,
+      "unique": 33205,
+      "duplicate_excess": 2495,
+      "repeated_rows": 2938,
+      "index": "splits/train.npy"
+    },
+    "validation": {
+      "source": "ising-32x32.npy",
+      "labels": "ising-32x32-lbl.npy",
+      "rows": 15300,
+      "unique": 14252,
+      "duplicate_excess": 1048,
+      "repeated_rows": 1243,
+      "index": "splits/validation.npy"
+    },
+    "test": {
+      "source": "ising-test-32x32.npy",
+      "labels": "ising-test-32x32-lbl.npy",
+      "rows": 51000,
+      "unique": 47476,
+      "duplicate_excess": 3524,
+      "repeated_rows": 4139,
+      "index": "splits/test.npy"
+    }
+  },
+  "overlap": {
+    "train_validation": {
+      "shared": 2,
+      "non_aligned": 0,
+      "left_rows": 1859,
+      "right_rows": 795
+    },
+    "train_test": {
+      "shared": 674,
+      "non_aligned": 672,
+      "left_rows": 2974,
+      "right_rows": 3783
+    },
+    "validation_test": {
+      "shared": 292,
+      "non_aligned": 290,
+      "left_rows": 1254,
+      "right_rows": 3141
+    }
+  },
+  "strata": [
+    {
+      "stored": 1.0,
+      "train": 700,
+      "validation": 300
+    },
+    {
+      "stored": 1.05,
+      "train": 700,
+      "validation": 300
+    },
+    {
+      "stored": 1.1,
+      "train": 700,
+      "validation": 300
+    },
+    {
+      "stored": 1.14,
+      "train": 700,
+      "validation": 300
+    },
+    {
+      "stored": 1.2,
+      "train": 700,
+      "validation": 300
+    },
+    {
+      "stored": 1.25,
+      "train": 700,
+      "validation": 300
+    },
+    {
+      "stored": 1.3,
+      "train": 700,
+      "validation": 300
+    },
+    {
+      "stored": 1.35,
+      "train": 700,
+      "validation": 300
+    },
+    {
+      "stored": 1.4,
+      "train": 700,
+      "validation": 300
+    },
+    {
+      "stored": 1.45,
+      "train": 700,
+      "validation": 300
+    },
+    {
+      "stored": 1.5,
+      "train": 700,
+      "validation": 300
+    },
+    {
+      "stored": 1.55,
+      "train": 700,
+      "validation": 300
+    },
+    {
+      "stored": 1.6,
+      "train": 700,
+      "validation": 300
+    },
+    {
+      "stored": 1.65,
+      "train": 700,
+      "validation": 300
+    },
+    {
+      "stored": 1.7,
+      "train": 700,
+      "validation": 300
+    },
+    {
+      "stored": 1.75,
+      "train": 700,
+      "validation": 300
+    },
+    {
+      "stored": 1.8,
+      "train": 700,
+      "validation": 300
+    },
+    {
+      "stored": 1.85,
+      "train": 700,
+      "validation": 300
+    },
+    {
+      "stored": 1.9,
+      "train": 700,
+      "validation": 300
+    },
+    {
+      "stored": 1.95,
+      "train": 700,
+      "validation": 300
+    },
+    {
+      "stored": 2.0,
+      "train": 700,
+      "validation": 300
+    },
+    {
+      "stored": 2.04,
+      "train": 700,
+      "validation": 300
+    },
+    {
+      "stored": 2.1,
+      "train": 700,
+      "validation": 300
+    },
+    {
+      "stored": 2.15,
+      "train": 700,
+      "validation": 300
+    },
+    {
+      "stored": 2.2,
+      "train": 700,
+      "validation": 300
+    },
+    {
+      "stored": 2.25,
+      "train": 700,
+      "validation": 300
+    },
+    {
+      "stored": 2.29,
+      "train": 700,
+      "validation": 300
+    },
+    {
+      "stored": 2.35,
+      "train": 700,
+      "validation": 300
+    },
+    {
+      "stored": 2.4,
+      "train": 700,
+      "validation": 300
+    },
+    {
+      "stored": 2.45,
+      "train": 700,
+      "validation": 300
+    },
+    {
+      "stored": 2.5,
+      "train": 700,
+      "validation": 300
+    },
+    {
+      "stored": 2.54,
+      "train": 700,
+      "validation": 300
+    },
+    {
+      "stored": 2.6,
+      "train": 700,
+      "validation": 300
+    },
+    {
+      "stored": 2.65,
+      "train": 700,
+      "validation": 300
+    },
+    {
+      "stored": 2.7,
+      "train": 700,
+      "validation": 300
+    },
+    {
+      "stored": 2.75,
+      "train": 700,
+      "validation": 300
+    },
+    {
+      "stored": 2.8,
+      "train": 700,
+      "validation": 300
+    },
+    {
+      "stored": 2.85,
+      "train": 700,
+      "validation": 300
+    },
+    {
+      "stored": 2.9,
+      "train": 700,
+      "validation": 300
+    },
+    {
+      "stored": 2.95,
+      "train": 700,
+      "validation": 300
+    },
+    {
+      "stored": 3.0,
+      "train": 700,
+      "validation": 300
+    },
+    {
+      "stored": 3.05,
+      "train": 700,
+      "validation": 300
+    },
+    {
+      "stored": 3.1,
+      "train": 700,
+      "validation": 300
+    },
+    {
+      "stored": 3.15,
+      "train": 700,
+      "validation": 300
+    },
+    {
+      "stored": 3.2,
+      "train": 700,
+      "validation": 300
+    },
+    {
+      "stored": 3.25,
+      "train": 700,
+      "validation": 300
+    },
+    {
+      "stored": 3.3,
+      "train": 700,
+      "validation": 300
+    },
+    {
+      "stored": 3.35,
+      "train": 700,
+      "validation": 300
+    },
+    {
+      "stored": 3.4,
+      "train": 700,
+      "validation": 300
+    },
+    {
+      "stored": 3.45,
+      "train": 700,
+      "validation": 300
+    },
+    {
+      "stored": 3.5,
+      "train": 700,
+      "validation": 300
+    }
+  ],
+  "base_columns": [
+    "m",
+    "abs_m",
+    "C1",
+    "C2",
+    "C4",
+    "C8"
+  ]
+}

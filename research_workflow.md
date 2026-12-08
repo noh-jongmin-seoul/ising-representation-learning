@@ -2,7 +2,7 @@
 
 **기준 문서** — [research_design_specification.md](research_design_specification.md) v1.1 (2026-12-09)
 
-**현재 위치** — [원본 데이터 기본 감사](data/metadata/dataset_audit.json)와 작업 01 완료. 다음은 작업 02의 데이터 미검증 사항 조사 및 대응 정책 결정이다. 실제 분할과 모델 학습은 미진행이다.
+**현재 위치** — [원본 데이터 기본 감사](data/metadata/dataset_audit.json)와 작업 01–05 완료. 다음은 작업 06 제공 Train 탐색이다. 제공 문서와 압축본 MD5 불일치가 해소될 때까지 본 실험은 보류한다. 모델 학습은 미진행이다.
 
 ## 명세와의 정합성 유지 원칙
 
@@ -13,6 +13,13 @@
 3. 연구 설계를 바꾸려면 명세의 개정 절차를 먼저 따른다. 같은 변경 작업에서 이 문서의 기준 버전, 관련 단계, 표본 수, 실행 횟수, 평가 규칙과 영향받는 산출물을 함께 갱신한다. 제안값이나 목표값을 검증된 결과로 기록하지 않는다.
 4. 작업을 마칠 때 테스트 결과와 산출물을 확인하고 아래 체크리스트와 명세 §16의 해당 상태를 맞춘다. 이전 실행의 설정과 결과는 보존하고 재실행 필요 여부를 기록한다.
 5. 명세 원본은 현재 Git 제외 대상이다. 명세가 없는 환경에서는 최신본을 확보한 뒤 정합성을 확인한다. 본 실험 전에 확정한 설정과 분석 기준은 Git 관리 대상인 `configs/`와 `docs/experiment_protocol.md`에 기록한다.
+6. 각 작업 전후 [이슈 로그](docs/issue_log.md)를 확인한다. 발견한 문제와 대응 이력을 같은 작업에서 기록하고, 실험에 영향을 준 경우 실행 기록에 이슈 ID를 연결한다.
+
+### 현재 이슈가 진행에 미치는 영향
+
+- **05 분할** — 기존 감사의 원본 4개 SHA-256을 먼저 대조한다. 일치하면 진행하고, 변경되면 기존 분할·전처리 결과의 재사용을 멈춘다. 저장 온도별 700/300과 완전 정렬 두 종류 외 Train/Validation 겹침 0건을 검증한다. 세 분할 쌍의 중복을 각각 기록한다(ISS-001, 003, 004).
+- **16 프로토콜 확정 및 19 본 실험** — 작업 16에서 출처·이용 조건과 생성 관련 미확인 사항을 다시 검토한다. 작업 19 시작 전 ISS-001의 해소 근거를 확인한다. 공개 MD5와의 불일치가 남아 있으면 본 실험을 시작하지 않는다.
+- **20 최종 평가 및 23 보고** — 전체 Test 주 평가를 유지하고 최종 Train과의 정확한 일치 여부별 표본 수·평균 복원 MSE를 별도로 기록한다. 빈 부분집합은 NA로 둔다. 중복과 생성상 독립성의 한계를 보고한다(ISS-004, 005).
 
 ## 1. 단계별 진행 순서
 
@@ -46,13 +53,25 @@ Phase는 작업 영역이고, 번호 01–23은 한 번에 하나씩 진행할 �
 
 2026-12-09 · [공통 설정](configs/base.yaml)과 [환경 테스트](tests/test_setup.py)를 추가했다. 프로젝트 가상환경에서 pip check 통과, CPU와 MPS 환경에서 각각 6개 테스트 통과. 장비별로 float32 역전파를 확인했다. 배치 256 기준 합성 데이터는 epoch당 140배치, 마지막 116개였다. 실제 분할 수와 학습 예산은 미확정이다.
 
+### 작업 02–04 검증 기록 (2026-12-09)
+
+- [출처 검토](data/README.md) 및 [검증 기록](data/metadata/dataset_manifest.json) 참조. 재다운로드한 압축본의 네 파일 해시는 일치하나 공개 MD5와 불일치한다. 최초 다운로드 이력과 명시적 이용 조건은 미확인이다. 작업 02 완료 범위는 조사와 정책 결정이다.
+- [분할 정책](data/metadata/split_policy.json)은 완전 정렬 두 종류만 그룹 제약에서 제외한다. 온도별 700/300 달성 가능성을 개수로 검증했다. chain 독립성은 미확인이다. 실제 중복과 해시는 작업 05에서 확인한다.
+- [물리량](src/ising/physics/observables.py)은 open을 기본 분석으로 사용한다. 두 경계에서 독립 반복문과 대조하고 [합성 격자](notebooks/01_physics_validation.ipynb)를 시각 검증했다. 제공 Train EDA는 작업 06에 남아 있다. 전체 pytest 13개 통과. 별도 원본 검증은 MD5 불일치로 종료 코드 1을 반환했다.
+
+### 후속 검토 및 작업 05 검증 기록 (2026-12-09)
+
+- [02-A–E 조사와 결정](docs/source_review.md)에서 배포 이력과 생성 단서를 추적하고 A/B를 비교했다. B안을 유지한다. 미확인 사항은 [이슈 로그](docs/issue_log.md)에 남겼다.
+- [분할 기록](data/metadata/split_manifest.json)에서 저장 온도 51개 각각 700/300, 총 35,700/15,300 및 Test 전체 51,000개를 확인했다. Train/Validation은 완전 정렬 2종만 공유한다. Train/Test는 674종, Validation/Test는 292종을 공유한다.
+- 제공 Train 전체를 원본 순서로 전처리했다. Test는 해시·행 수·전체 인덱스·정확한 중복만 점검했다. 재생성 시 해시 일치, 별도 원시 바이트 중복 계산과 불일치 쌍 수 기반 물리량 대조까지 16개 테스트 통과. 실제 Test 물리량과 모델 성능은 미열람이다.
+
 ### 순차 실행 체크리스트
 
 - [x] 01 · 프로젝트 구조와 Python 실행 환경 정리
-- [ ] 02 · 데이터 미검증 사항 조사 및 대응 정책 결정
-- [ ] 03 · 스핀 변환과 물리량 구현
-- [ ] 04 · 물리량 단위 테스트 및 시각적 검증
-- [ ] 05 · 공통 분할 생성, 해시·중복 검증 및 전처리
+- [x] 02 · 데이터 미검증 사항 조사 및 대응 정책 결정
+- [x] 03 · 스핀 변환과 물리량 구현
+- [x] 04 · 물리량 단위 테스트 및 시각적 검증
+- [x] 05 · 공통 분할 생성, 해시·중복 검증 및 전처리
 - [ ] 06 · 제공 Train 데이터 탐색
 - [ ] 07 · Dataset과 DataLoader 구현 및 검증
 - [ ] 08 · MLP AE 구현
@@ -128,7 +147,7 @@ ising-representation-learning/
 │   ├── raw/                 원본 보존
 │   ├── processed/           변환 배열과 물리량
 │   ├── splits/              소스별 분할 인덱스
-│   └── metadata/            dataset_audit.json, dataset_manifest.json, split_policy.json, split_manifest.json
+│   └── metadata/            dataset_audit.json, dataset_manifest.json, policy_review.json, split_policy.json, split_manifest.json
 ├── src/ising/
 │   ├── data/                preprocessing.py, splits.py, dataset.py, dataloader.py
 │   ├── physics/             observables.py
@@ -142,7 +161,7 @@ ising-representation-learning/
 ├── notebooks/               단계별 탐색 및 해석
 ├── tests/                   물리량, 분할, 로더, 모델, 학습, 회귀, 지표 및 통합 테스트
 ├── outputs/                 checkpoints/, logs/, latents/, metrics/, figures/, tables/
-└── docs/                    experiment_protocol.md, experiment_log.md, final_report.md
+└── docs/                    issue_log.md, source_review.md, experiment_protocol.md, experiment_log.md, final_report.md
 ```
 
 ## 5. Python과 Notebook 사용 기준

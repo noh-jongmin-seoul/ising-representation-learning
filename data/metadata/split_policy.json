@@ -1,0 +1,23 @@
+{
+  "spec_version": "v1.1",
+  "decision_date": "2026-12-09",
+  "status": "selected_before_scoring",
+  "seed": 42,
+  "rng": "NumPy PCG64",
+  "source": "ising-32x32.npy",
+  "stratum": "stored_temperature",
+  "train_per_stratum": 700,
+  "validation_per_stratum": 300,
+  "test": {"source": "ising-test-32x32.npy", "retain_all": true, "rows": 51000},
+  "boundary": "open",
+  "cnn_padding": "zeros",
+  "chain_evidence": "unknown; reopen grouping if chain IDs or reliable chronology become available",
+  "group_key": "exact packed 1024 bits across all Train-source temperatures",
+  "exceptions": ["all_zero", "all_one"],
+  "exception_validation_count_per_temperature_and_pattern": "floor((3*n+5)/10)",
+  "other_repeats": "Shuffle globally in seeded order from sorted keys. Assign each whole group to validation with probability 0.3 only if it fits every remaining stratum quota, otherwise train.",
+  "singletons": "Fill remaining validation quotas from shuffled global singletons within each stored temperature. Retain all other rows in train.",
+  "checks": "Stop on source hash change, quota failure or any non-exempt Train/Validation overlap. Report within-split repeats and shared unique patterns plus matching rows on both sides of each pair.",
+  "test_diagnostic": "At final evaluation only, separate Test rows by exact membership in final Train. Report n and sample-mean reconstruction MSE for each nonempty subset, NA if empty. Keep full Test primary. No model selection.",
+  "main_experiment_hold": "Published MD5 differs from the release. Resolve provenance before main experiments."
+}

@@ -5,13 +5,17 @@ dtype: float32
 split:
   seed: 42
   train_fraction: 0.7  # 제공 Train 내부 목표 비율
-  policy: null
-  manifest: null
+  policy: data/metadata/split_policy.json
+  manifest: data/metadata/split_manifest.json
+
+physics:
+  boundary: open
+  distances: [1, 2, 4, 8]
 
 model:
   architectures: [mlp, cnn]
   latent_dims: [4, 16, 64]
-  cnn_padding: null  # 경계조건 조사 후 결정
+  cnn_padding: zeros  # §3.2 경계 미확인 시 적용
 
 training:
   seeds: [42, 123, 2026]

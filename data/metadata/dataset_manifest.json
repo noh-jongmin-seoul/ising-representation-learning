@@ -1,0 +1,83 @@
+{
+  "source_documentation": "https://github.com/quantumdata/docs/blob/master/ising.md",
+  "verification_download": {
+    "url": "https://github.com/quantumdata/data/releases/download/v0.1-ising-npy/ising-32x32-npy.tar.gz",
+    "date": "2026-12-09",
+    "release_bytes": 8991976
+  },
+  "original_download_history": null,
+  "archive_bytes": 8991976,
+  "published_md5": "3032be59ab009080b69117ff5bece567",
+  "observed_md5": "c6b1ee1c9cbb25e508edd4514163f0dd",
+  "md5_matches": false,
+  "archive_sha256": "1ca8c16d9e1a2669cb6889348a6a52977764b9f3401f8b75ec2ee1396117255d",
+  "verified_member_and_local_sha256": {
+    "ising-32x32-lbl.npy": "068af5385d56ccac9f5a6e2cd4a7c8fbb7fc53bb4a19454a7098624cabba3bc9",
+    "ising-32x32.npy": "ce7a036e925b0769a607c935e0d0c73d59ad8ca3efb3962e385f63ed6e86e901",
+    "ising-test-32x32-lbl.npy": "068af5385d56ccac9f5a6e2cd4a7c8fbb7fc53bb4a19454a7098624cabba3bc9",
+    "ising-test-32x32.npy": "fa8855005b4746338bf9dc896798e583f1a205d06e27ff4e284e4a70a90bbccb"
+  },
+  "train_review": {
+    "phase_threshold_consistent": true,
+    "truncation_hypothesis_matches_all": true,
+    "temperature_exceptions": [
+      {
+        "stored": 1.14,
+        "nominal": 1.15,
+        "all_zero": 169,
+        "all_one": 194,
+        "singletons": 433,
+        "remaining_val_slots": 191
+      },
+      {
+        "stored": 2.04,
+        "nominal": 2.05,
+        "all_zero": 0,
+        "all_one": 0,
+        "singletons": 1000,
+        "remaining_val_slots": 300
+      },
+      {
+        "stored": 2.29,
+        "nominal": 2.3,
+        "all_zero": 0,
+        "all_one": 0,
+        "singletons": 1000,
+        "remaining_val_slots": 300
+      },
+      {
+        "stored": 2.54,
+        "nominal": 2.55,
+        "all_zero": 0,
+        "all_one": 0,
+        "singletons": 1000,
+        "remaining_val_slots": 300
+      }
+    ],
+    "lowest_two_strata": [
+      {
+        "stored": 1.0,
+        "nominal": 1.0,
+        "all_zero": 433,
+        "all_one": 270,
+        "singletons": 121,
+        "remaining_val_slots": 89
+      },
+      {
+        "stored": 1.05,
+        "nominal": 1.05,
+        "all_zero": 291,
+        "all_one": 301,
+        "singletons": 216,
+        "remaining_val_slots": 123
+      }
+    ],
+    "aligned_exception_feasible": true,
+    "minimum_singleton_slack": 32
+  },
+  "spin_conversion": "2 * x.astype(np.float32) - 1",
+  "license": null,
+  "generation_boundary": null,
+  "chain_ids": null,
+  "test_access": "Archive member and local file hashes only. No Test observables or scores."
+}
