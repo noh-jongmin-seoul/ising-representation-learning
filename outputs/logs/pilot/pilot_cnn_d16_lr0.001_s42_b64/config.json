@@ -1,0 +1,52 @@
+{
+  "stage": "pilot",
+  "run_id": "pilot_cnn_d16_lr0.001_s42_b64",
+  "model": "CNNAutoencoder",
+  "optimizer": {
+    "name": "adam",
+    "betas": [
+      0.9,
+      0.999
+    ],
+    "eps": 1e-08,
+    "weight_decay": 0
+  },
+  "loss": "mse",
+  "samplers": [
+    "RandomSampler",
+    "SequentialSampler"
+  ],
+  "architecture": "CNNAutoencoder(\n  (encoder): Sequential(\n    (0): Conv2d(1, 16, kernel_size=(3, 3), stride=(2, 2), padding=(1, 1))\n    (1): ReLU()\n    (2): Conv2d(16, 32, kernel_size=(3, 3), stride=(2, 2), padding=(1, 1))\n    (3): ReLU()\n    (4): Conv2d(32, 64, kernel_size=(3, 3), stride=(2, 2), padding=(1, 1))\n    (5): ReLU()\n    (6): Flatten(start_dim=1, end_dim=-1)\n    (7): Linear(in_features=1024, out_features=128, bias=True)\n    (8): ReLU()\n    (9): Linear(in_features=128, out_features=16, bias=True)\n  )\n  (decoder): Sequential(\n    (0): Linear(in_features=16, out_features=128, bias=True)\n    (1): ReLU()\n    (2): Linear(in_features=128, out_features=1024, bias=True)\n    (3): ReLU()\n    (4): Unflatten(dim=1, unflattened_size=(64, 4, 4))\n    (5): Upsample(scale_factor=2.0, mode='nearest')\n    (6): Conv2d(64, 32, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1))\n    (7): ReLU()\n    (8): Upsample(scale_factor=2.0, mode='nearest')\n    (9): Conv2d(32, 16, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1))\n    (10): ReLU()\n    (11): Upsample(scale_factor=2.0, mode='nearest')\n    (12): Conv2d(16, 1, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1))\n  )\n)",
+  "lr": 0.001,
+  "dtype": "torch.float32",
+  "device": "mps",
+  "batch_sizes": [
+    64,
+    64
+  ],
+  "samples": [
+    35700,
+    15300
+  ],
+  "generators": [
+    true,
+    true
+  ],
+  "run_config": {
+    "spec_version": "v1.3",
+    "architecture": "cnn",
+    "latent_dim": 16,
+    "seed": 42,
+    "padding": "zeros",
+    "sample_limit": null,
+    "probe": true,
+    "split_manifest_sha256": "1cd999c0d8c65b54385f6799e719db5296f7a40bf00462835e6bb1768bf94c06",
+    "source_sha256": {
+      "ising-32x32-lbl.npy": "068af5385d56ccac9f5a6e2cd4a7c8fbb7fc53bb4a19454a7098624cabba3bc9",
+      "ising-32x32.npy": "ce7a036e925b0769a607c935e0d0c73d59ad8ca3efb3962e385f63ed6e86e901",
+      "ising-test-32x32-lbl.npy": "068af5385d56ccac9f5a6e2cd4a7c8fbb7fc53bb4a19454a7098624cabba3bc9",
+      "ising-test-32x32.npy": "fa8855005b4746338bf9dc896798e583f1a205d06e27ff4e284e4a70a90bbccb"
+    }
+  },
+  "epochs": 30
+}

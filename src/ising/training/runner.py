@@ -32,11 +32,11 @@ def _encode(model, loader, device):
     return torch.cat([model.encode(batch.to(device)).cpu() for batch in loader]).numpy()
 
 
-def _validation_probe(model, train, validation, seed, device):
+def _validation_probe(model, train, validation, seed, device, batch_size):
     _, observables, _, _, _ = load_train_source()
     a, b = observables[train.indices], observables[validation.indices]
-    train_z = _encode(model, make_loader(train, seed=seed), device)
-    validation_z = _encode(model, make_loader(validation, seed=seed), device)
+    train_z = _encode(model, make_loader(train, seed=seed, batch_size=batch_size), device)
+    validation_z = _encode(model, make_loader(validation, seed=seed, batch_size=batch_size), device)
     probe = ProbeSuite(a[:, 0], a[:, 2:]).fit_latent(train_z)
     scores = evaluate(b[:, 2:], probe.predict(b[:, 0], validation_z))
     scores.update(fit_split="train", score_split="validation", fits=probe.diagnostics)
@@ -45,7 +45,7 @@ def _validation_probe(model, train, validation, seed, device):
 
 def run_experiment(*, architecture, latent_dim, lr, seed, epochs, run_id, output_dir,
                    stage="integration", device="cpu", resume=False, sample_limit=None,
-                   probe=True):
+                   probe=True, batch_size=None):
     """Train one model and optionally run a Train-fitted Validation diagnostic."""
     cfg = load_config()
     model_cfg = cfg["model"]
@@ -53,6 +53,9 @@ def run_experiment(*, architecture, latent_dim, lr, seed, epochs, run_id, output
         raise ValueError("Architecture or latent dimension outside the configured grid")
     if stage not in ("integration", "pilot", "lr_search", "main"):
         raise ValueError("Unknown experiment stage")
+    if batch_size is not None and (stage not in ("pilot", "integration")
+                                   or type(batch_size) is not int or batch_size < 1):
+        raise ValueError("A positive batch override is available for pilot and integration only")
     if sample_limit is not None and (stage != "integration" or type(sample_limit) is not int
                                      or sample_limit < 2):
         raise ValueError("A sample limit of at least two is available for integration only")
@@ -84,14 +87,15 @@ def run_experiment(*, architecture, latent_dim, lr, seed, epochs, run_id, output
         "split_manifest_sha256": digest(manifest), "source_sha256": source_hashes,
     }
     history = trainer.fit(
-        make_loader(train, seed=seed, training=True),
-        make_loader(validation, seed=seed), epochs=epochs, output_dir=output_dir,
+        make_loader(train, seed=seed, training=True, batch_size=batch_size),
+        make_loader(validation, seed=seed, batch_size=batch_size),
+        epochs=epochs, output_dir=output_dir,
         stage=stage, run_id=run_id, run_config=run_config, resume=resume,
     )
     best_epoch = trainer.load_best()
     scores = None
     if probe:
-        scores = _validation_probe(model, train, validation, seed, device)
+        scores = _validation_probe(model, train, validation, seed, device, batch_size)
         path = Path(output_dir) / "metrics" / stage / run_id / "validation_probe.json"
         path.parent.mkdir(parents=True, exist_ok=True)
         save_atomic(path, dict(best_epoch=best_epoch, **scores))

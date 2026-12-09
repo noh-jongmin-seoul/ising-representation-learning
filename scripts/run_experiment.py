@@ -21,6 +21,7 @@ def main():
     parser.add_argument("--run-id", required=True)
     parser.add_argument("--resume", action="store_true")
     parser.add_argument("--sample-limit", type=int)
+    parser.add_argument("--batch-size", type=int, help="Override batch size for pilot or integration")
     parser.add_argument("--probe", action="store_true", help="Fit on Train and score Validation")
     result = run_experiment(**vars(parser.parse_args()))
     print(f"Completed {len(result['history'])} epochs. Best epoch {result['best_epoch']}.")
