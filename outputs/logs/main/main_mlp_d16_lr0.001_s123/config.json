@@ -1,0 +1,52 @@
+{
+  "stage": "main",
+  "run_id": "main_mlp_d16_lr0.001_s123",
+  "model": "MLPAutoencoder",
+  "optimizer": {
+    "name": "adam",
+    "betas": [
+      0.9,
+      0.999
+    ],
+    "eps": 1e-08,
+    "weight_decay": 0
+  },
+  "loss": "mse",
+  "samplers": [
+    "RandomSampler",
+    "SequentialSampler"
+  ],
+  "architecture": "MLPAutoencoder(\n  (encoder): Sequential(\n    (0): Flatten(start_dim=1, end_dim=-1)\n    (1): Linear(in_features=1024, out_features=128, bias=True)\n    (2): ReLU()\n    (3): Linear(in_features=128, out_features=128, bias=True)\n    (4): ReLU()\n    (5): Linear(in_features=128, out_features=16, bias=True)\n  )\n  (decoder): Sequential(\n    (0): Linear(in_features=16, out_features=128, bias=True)\n    (1): ReLU()\n    (2): Linear(in_features=128, out_features=128, bias=True)\n    (3): ReLU()\n    (4): Linear(in_features=128, out_features=1024, bias=True)\n    (5): Unflatten(dim=1, unflattened_size=(1, 32, 32))\n  )\n)",
+  "lr": 0.001,
+  "dtype": "torch.float32",
+  "device": "mps",
+  "batch_sizes": [
+    256,
+    256
+  ],
+  "samples": [
+    35700,
+    15300
+  ],
+  "generators": [
+    true,
+    true
+  ],
+  "run_config": {
+    "spec_version": "v1.3",
+    "architecture": "mlp",
+    "latent_dim": 16,
+    "seed": 123,
+    "padding": null,
+    "sample_limit": null,
+    "probe": false,
+    "split_manifest_sha256": "1cd999c0d8c65b54385f6799e719db5296f7a40bf00462835e6bb1768bf94c06",
+    "source_sha256": {
+      "ising-32x32-lbl.npy": "068af5385d56ccac9f5a6e2cd4a7c8fbb7fc53bb4a19454a7098624cabba3bc9",
+      "ising-32x32.npy": "ce7a036e925b0769a607c935e0d0c73d59ad8ca3efb3962e385f63ed6e86e901",
+      "ising-test-32x32-lbl.npy": "068af5385d56ccac9f5a6e2cd4a7c8fbb7fc53bb4a19454a7098624cabba3bc9",
+      "ising-test-32x32.npy": "fa8855005b4746338bf9dc896798e583f1a205d06e27ff4e284e4a70a90bbccb"
+    }
+  },
+  "epochs": 30
+}

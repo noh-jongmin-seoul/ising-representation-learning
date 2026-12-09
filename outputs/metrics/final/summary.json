@@ -1,0 +1,151 @@
+{
+  "checkpoint_manifest_sha256": "e56306ad8c1fc08831ab01d0068bd0bb98e4b281dfdc11f06d85f12c0e6ef297",
+  "device": "mps",
+  "magnetization_reconstruction_mse": 0.5178307109159582,
+  "runs": [
+    {
+      "run_id": "main_mlp_d4_lr0.003_s42",
+      "architecture": "mlp",
+      "latent_dim": 4,
+      "seed": 42,
+      "test_rows": 51000,
+      "reconstruction_mse": 0.4978346351850892
+    },
+    {
+      "run_id": "main_mlp_d4_lr0.003_s123",
+      "architecture": "mlp",
+      "latent_dim": 4,
+      "seed": 123,
+      "test_rows": 51000,
+      "reconstruction_mse": 0.49666674741710237
+    },
+    {
+      "run_id": "main_mlp_d4_lr0.003_s2026",
+      "architecture": "mlp",
+      "latent_dim": 4,
+      "seed": 2026,
+      "test_rows": 51000,
+      "reconstruction_mse": 0.4969362188756064
+    },
+    {
+      "run_id": "main_mlp_d16_lr0.001_s42",
+      "architecture": "mlp",
+      "latent_dim": 16,
+      "seed": 42,
+      "test_rows": 51000,
+      "reconstruction_mse": 0.44566821886122904
+    },
+    {
+      "run_id": "main_mlp_d16_lr0.001_s123",
+      "architecture": "mlp",
+      "latent_dim": 16,
+      "seed": 123,
+      "test_rows": 51000,
+      "reconstruction_mse": 0.44601938568134725
+    },
+    {
+      "run_id": "main_mlp_d16_lr0.001_s2026",
+      "architecture": "mlp",
+      "latent_dim": 16,
+      "seed": 2026,
+      "test_rows": 51000,
+      "reconstruction_mse": 0.44647741325674395
+    },
+    {
+      "run_id": "main_mlp_d64_lr0.001_s42",
+      "architecture": "mlp",
+      "latent_dim": 64,
+      "seed": 42,
+      "test_rows": 51000,
+      "reconstruction_mse": 0.37596436495591506
+    },
+    {
+      "run_id": "main_mlp_d64_lr0.001_s123",
+      "architecture": "mlp",
+      "latent_dim": 64,
+      "seed": 123,
+      "test_rows": 51000,
+      "reconstruction_mse": 0.37795555491413
+    },
+    {
+      "run_id": "main_mlp_d64_lr0.001_s2026",
+      "architecture": "mlp",
+      "latent_dim": 64,
+      "seed": 2026,
+      "test_rows": 51000,
+      "reconstruction_mse": 0.38161995720288455
+    },
+    {
+      "run_id": "main_cnn_d4_lr0.003_s42",
+      "architecture": "cnn",
+      "latent_dim": 4,
+      "seed": 42,
+      "test_rows": 51000,
+      "reconstruction_mse": 0.4934460522553201
+    },
+    {
+      "run_id": "main_cnn_d4_lr0.003_s123",
+      "architecture": "cnn",
+      "latent_dim": 4,
+      "seed": 123,
+      "test_rows": 51000,
+      "reconstruction_mse": 0.49297474225284643
+    },
+    {
+      "run_id": "main_cnn_d4_lr0.003_s2026",
+      "architecture": "cnn",
+      "latent_dim": 4,
+      "seed": 2026,
+      "test_rows": 51000,
+      "reconstruction_mse": 0.49389420757212277
+    },
+    {
+      "run_id": "main_cnn_d16_lr0.003_s42",
+      "architecture": "cnn",
+      "latent_dim": 16,
+      "seed": 42,
+      "test_rows": 51000,
+      "reconstruction_mse": 0.4426965758273248
+    },
+    {
+      "run_id": "main_cnn_d16_lr0.003_s123",
+      "architecture": "cnn",
+      "latent_dim": 16,
+      "seed": 123,
+      "test_rows": 51000,
+      "reconstruction_mse": 0.44308508269960406
+    },
+    {
+      "run_id": "main_cnn_d16_lr0.003_s2026",
+      "architecture": "cnn",
+      "latent_dim": 16,
+      "seed": 2026,
+      "test_rows": 51000,
+      "reconstruction_mse": 0.441979318167568
+    },
+    {
+      "run_id": "main_cnn_d64_lr0.0003_s42",
+      "architecture": "cnn",
+      "latent_dim": 64,
+      "seed": 42,
+      "test_rows": 51000,
+      "reconstruction_mse": 0.3947747611376484
+    },
+    {
+      "run_id": "main_cnn_d64_lr0.0003_s123",
+      "architecture": "cnn",
+      "latent_dim": 64,
+      "seed": 123,
+      "test_rows": 51000,
+      "reconstruction_mse": 0.39421713282962845
+    },
+    {
+      "run_id": "main_cnn_d64_lr0.0003_s2026",
+      "architecture": "cnn",
+      "latent_dim": 64,
+      "seed": 2026,
+      "test_rows": 51000,
+      "reconstruction_mse": 0.38768704695024014
+    }
+  ]
+}

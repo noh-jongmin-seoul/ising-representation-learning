@@ -1,0 +1,212 @@
+[
+  {
+    "epoch": 1,
+    "train_mse": 0.5644915221652397,
+    "validation_mse": 0.5191816111504302,
+    "seconds": 0.461996000027284,
+    "mps_driver_peak_sampled_bytes": 44826624
+  },
+  {
+    "epoch": 2,
+    "train_mse": 0.5124377814527987,
+    "validation_mse": 0.49713023779682475,
+    "seconds": 0.4686435000039637,
+    "mps_driver_peak_sampled_bytes": 44826624
+  },
+  {
+    "epoch": 3,
+    "train_mse": 0.4843564383422627,
+    "validation_mse": 0.47524583889317573,
+    "seconds": 0.45934550001402386,
+    "mps_driver_peak_sampled_bytes": 44826624
+  },
+  {
+    "epoch": 4,
+    "train_mse": 0.46454490407174376,
+    "validation_mse": 0.45556070011851735,
+    "seconds": 0.40437816598569043,
+    "mps_driver_peak_sampled_bytes": 44826624
+  },
+  {
+    "epoch": 5,
+    "train_mse": 0.44509428393273126,
+    "validation_mse": 0.4385889696541662,
+    "seconds": 0.4452971249993425,
+    "mps_driver_peak_sampled_bytes": 44826624
+  },
+  {
+    "epoch": 6,
+    "train_mse": 0.4323663599050346,
+    "validation_mse": 0.4293808702265637,
+    "seconds": 0.4246462910086848,
+    "mps_driver_peak_sampled_bytes": 44826624
+  },
+  {
+    "epoch": 7,
+    "train_mse": 0.42392007633417594,
+    "validation_mse": 0.421838798490566,
+    "seconds": 0.42936383400228806,
+    "mps_driver_peak_sampled_bytes": 44826624
+  },
+  {
+    "epoch": 8,
+    "train_mse": 0.4171299418147539,
+    "validation_mse": 0.41632034824168906,
+    "seconds": 0.46689054201124236,
+    "mps_driver_peak_sampled_bytes": 44826624
+  },
+  {
+    "epoch": 9,
+    "train_mse": 0.4114421767614135,
+    "validation_mse": 0.41354660494715656,
+    "seconds": 0.4485108329972718,
+    "mps_driver_peak_sampled_bytes": 44826624
+  },
+  {
+    "epoch": 10,
+    "train_mse": 0.4068350026888006,
+    "validation_mse": 0.40702366234497256,
+    "seconds": 0.42699749997700565,
+    "mps_driver_peak_sampled_bytes": 44826624
+  },
+  {
+    "epoch": 11,
+    "train_mse": 0.40319690630215554,
+    "validation_mse": 0.40355847916462356,
+    "seconds": 0.42730516599840485,
+    "mps_driver_peak_sampled_bytes": 44826624
+  },
+  {
+    "epoch": 12,
+    "train_mse": 0.40032300374421087,
+    "validation_mse": 0.40106496207422143,
+    "seconds": 0.47295820800354704,
+    "mps_driver_peak_sampled_bytes": 44826624
+  },
+  {
+    "epoch": 13,
+    "train_mse": 0.3976823524967963,
+    "validation_mse": 0.398696103244959,
+    "seconds": 0.44129674998112023,
+    "mps_driver_peak_sampled_bytes": 44826624
+  },
+  {
+    "epoch": 14,
+    "train_mse": 0.3951361624934092,
+    "validation_mse": 0.3957195258888057,
+    "seconds": 0.4775552909995895,
+    "mps_driver_peak_sampled_bytes": 44826624
+  },
+  {
+    "epoch": 15,
+    "train_mse": 0.39246057164435294,
+    "validation_mse": 0.39376970504264475,
+    "seconds": 0.456092542008264,
+    "mps_driver_peak_sampled_bytes": 44826624
+  },
+  {
+    "epoch": 16,
+    "train_mse": 0.390316689341676,
+    "validation_mse": 0.3920853693063182,
+    "seconds": 0.4499139999970794,
+    "mps_driver_peak_sampled_bytes": 44826624
+  },
+  {
+    "epoch": 17,
+    "train_mse": 0.38848066089533956,
+    "validation_mse": 0.3900147827105974,
+    "seconds": 0.48257374999229796,
+    "mps_driver_peak_sampled_bytes": 44826624
+  },
+  {
+    "epoch": 18,
+    "train_mse": 0.38714339847992113,
+    "validation_mse": 0.388369088674792,
+    "seconds": 0.44389804199454375,
+    "mps_driver_peak_sampled_bytes": 44826624
+  },
+  {
+    "epoch": 19,
+    "train_mse": 0.38551596457884757,
+    "validation_mse": 0.38700467273739037,
+    "seconds": 0.44245666699134745,
+    "mps_driver_peak_sampled_bytes": 44826624
+  },
+  {
+    "epoch": 20,
+    "train_mse": 0.3843179408876168,
+    "validation_mse": 0.38563656651019274,
+    "seconds": 0.4487950000038836,
+    "mps_driver_peak_sampled_bytes": 44826624
+  },
+  {
+    "epoch": 21,
+    "train_mse": 0.3828272480490495,
+    "validation_mse": 0.38407111257308596,
+    "seconds": 0.4469166659982875,
+    "mps_driver_peak_sampled_bytes": 44826624
+  },
+  {
+    "epoch": 22,
+    "train_mse": 0.38166217559859866,
+    "validation_mse": 0.38382124853764776,
+    "seconds": 0.4581484580121469,
+    "mps_driver_peak_sampled_bytes": 44826624
+  },
+  {
+    "epoch": 23,
+    "train_mse": 0.38080867203343816,
+    "validation_mse": 0.382425444270332,
+    "seconds": 0.4754220000177156,
+    "mps_driver_peak_sampled_bytes": 44826624
+  },
+  {
+    "epoch": 24,
+    "train_mse": 0.38008995989791483,
+    "validation_mse": 0.38203246442022815,
+    "seconds": 0.45667895799851976,
+    "mps_driver_peak_sampled_bytes": 44826624
+  },
+  {
+    "epoch": 25,
+    "train_mse": 0.3791668479248923,
+    "validation_mse": 0.3815132800099483,
+    "seconds": 0.42115591702167876,
+    "mps_driver_peak_sampled_bytes": 44826624
+  },
+  {
+    "epoch": 26,
+    "train_mse": 0.3781969853342414,
+    "validation_mse": 0.3803104448512659,
+    "seconds": 0.4759582499973476,
+    "mps_driver_peak_sampled_bytes": 44826624
+  },
+  {
+    "epoch": 27,
+    "train_mse": 0.3770910238117731,
+    "validation_mse": 0.38183154657592666,
+    "seconds": 0.44025600000168197,
+    "mps_driver_peak_sampled_bytes": 44826624
+  },
+  {
+    "epoch": 28,
+    "train_mse": 0.3766257965798471,
+    "validation_mse": 0.3787871732735958,
+    "seconds": 0.4403947090031579,
+    "mps_driver_peak_sampled_bytes": 44826624
+  },
+  {
+    "epoch": 29,
+    "train_mse": 0.3760647073880631,
+    "validation_mse": 0.37813513105163,
+    "seconds": 0.4928651250083931,
+    "mps_driver_peak_sampled_bytes": 44826624
+  },
+  {
+    "epoch": 30,
+    "train_mse": 0.3754846229807002,
+    "validation_mse": 0.37764204135128093,
+    "seconds": 0.44261920801363885,
+    "mps_driver_peak_sampled_bytes": 44826624
+  }
+]

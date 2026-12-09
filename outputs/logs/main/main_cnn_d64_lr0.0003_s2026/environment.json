@@ -1,0 +1,9 @@
+{
+  "python": "3.12.6",
+  "numpy": "2.4.1",
+  "torch": "2.11.0",
+  "os": "macOS-26.6.2-arm64-arm-64bit",
+  "device": "mps",
+  "git_commit": "068d731dbf5c89579e983ec8cb130e05a3fc8b4e",
+  "deterministic_algorithms": false
+}

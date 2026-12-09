@@ -1,0 +1,38 @@
+spec_version: "v1.3"
+protocol_version: 1
+stage: supplementary_probe
+checkpoint_manifest: outputs/metrics/main/checkpoint_manifest.json
+latent_root: outputs/latents
+reference_metrics: outputs/metrics/final
+output_root: outputs/supplementary_probe
+fit_split: train
+selection_split: validation
+evaluation_split: test
+test_status: previously_observed_exploratory
+distances: [1, 2, 4, 8]
+ae_conditions:
+  architectures: [mlp, cnn]
+  latent_dims: [4, 16, 64]
+  seeds: [42, 123, 2026]
+feature_sets:
+  magnetization: [abs_m, abs_m_squared]
+  latent: [z]
+  controlled: [abs_m, abs_m_squared, z]
+standardization: train_only_zero_constant_columns
+ridge:
+  alphas: [0.00000001, 0.000001, 0.0001, 0.01, 1.0]
+  objective: mean_squared_error_plus_alpha_l2_unpenalized_intercept
+  tie_break: smaller_alpha
+nonlinear:
+  hidden_width: 32
+  activation: relu
+  output: linear
+  loss: mse
+  dtype: float32
+  optimizer: adam
+  learning_rate: 0.001
+  epochs: 50
+  batch_size: 256
+  seed_rule: match_ae_seed_and_pair_between_architectures
+  checkpoint_tie_break: earlier_epoch
+selection_metric: validation_mean_mse_over_four_distances

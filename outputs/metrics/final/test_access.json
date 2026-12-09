@@ -1,0 +1,6 @@
+{
+  "timestamp": "2026-12-09T10:49:50+09:00",
+  "purpose": "final reconstruction and linear probe evaluation",
+  "checkpoint_manifest_sha256": "e56306ad8c1fc08831ab01d0068bd0bb98e4b281dfdc11f06d85f12c0e6ef297",
+  "split_manifest_sha256": "1cd999c0d8c65b54385f6799e719db5296f7a40bf00462835e6bb1768bf94c06"
+}
