@@ -1,0 +1,38 @@
+spec_version: v1.3
+search_seed: 17
+split_manifest_sha256: 1cd999c0d8c65b54385f6799e719db5296f7a40bf00462835e6bb1768bf94c06
+candidates_sha256: a45902c37d10d7d09fcae812b8e7c0b7bb79137fec3b7fbf297344ba2d110d6a
+selection_rule: minimum_validation_reconstruction_mse_then_lower_lr
+selected:
+  mlp:
+    4:
+      lr: 0.003
+      best_validation_mse: 0.4977016730148808
+      best_epoch: 14
+      run_id: lr_search_mlp_d4_lr0.003_s17
+    16:
+      lr: 0.001
+      best_validation_mse: 0.4456693061590012
+      best_epoch: 30
+      run_id: lr_search_mlp_d16_lr0.001_s17
+    64:
+      lr: 0.001
+      best_validation_mse: 0.3829159616015462
+      best_epoch: 30
+      run_id: lr_search_mlp_d64_lr0.001_s17
+  cnn:
+    4:
+      lr: 0.003
+      best_validation_mse: 0.49297628075961825
+      best_epoch: 30
+      run_id: lr_search_cnn_d4_lr0.003_s17
+    16:
+      lr: 0.003
+      best_validation_mse: 0.4422788650131316
+      best_epoch: 29
+      run_id: lr_search_cnn_d16_lr0.003_s17
+    64:
+      lr: 0.0003
+      best_validation_mse: 0.38654431504477427
+      best_epoch: 30
+      run_id: lr_search_cnn_d64_lr0.0003_s17
