@@ -6,7 +6,7 @@ build-backend = "setuptools.build_meta"
 name = "ising-representation-learning"
 version = "0.1.0"
 requires-python = ">=3.12,<3.13"
-dependencies = ["numpy", "torch", "PyYAML"]
+dependencies = ["numpy", "torch", "PyYAML", "matplotlib"]
 
 [tool.setuptools.packages.find]
 where = ["src"]

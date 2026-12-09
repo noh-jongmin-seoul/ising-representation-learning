@@ -21,7 +21,7 @@ training:
   seeds: [42, 123, 2026]
   batch_size: 256
   epochs: 30
-  budget_confirmed: false
+  budget_confirmed: true
   shuffle_train: true
   drop_last: false
   loss: mse
@@ -33,4 +33,4 @@ training:
 
 lr_search:
   candidates: [0.0003, 0.001, 0.003]
-  proposed_seed: 17
+  seed: 17
