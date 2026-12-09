@@ -1,0 +1,72 @@
+{
+  "run_id": "ridge_controlled_cnn_d4_s42",
+  "family": "ridge",
+  "feature_set": "controlled",
+  "seed": 42,
+  "selected": {
+    "alpha": 0.0001
+  },
+  "history": [
+    {
+      "alpha": 1e-08,
+      "validation_mse": 0.0023624401227286887
+    },
+    {
+      "alpha": 1e-06,
+      "validation_mse": 0.0023624378250763534
+    },
+    {
+      "alpha": 0.0001,
+      "validation_mse": 0.0023622403130278712
+    },
+    {
+      "alpha": 0.01,
+      "validation_mse": 0.002438024113752307
+    },
+    {
+      "alpha": 1.0,
+      "validation_mse": 0.016763746312232944
+    }
+  ],
+  "validation": {
+    "n": 15300,
+    "r2": [
+      0.9564011284793615,
+      0.9718036612347608,
+      0.9873124437305871,
+      0.9949928555690022
+    ],
+    "rmse": [
+      0.053303536544682374,
+      0.05873262246181905,
+      0.04661145160714473,
+      0.031393405068156334
+    ],
+    "reason": [
+      null,
+      null,
+      null,
+      null
+    ]
+  },
+  "diagnostics": {
+    "max_abs_error": [
+      0.34785016150512643,
+      0.4381535671059673,
+      0.37126413193730745,
+      0.2405983561442523
+    ],
+    "top10_sse_share": [
+      0.01664693165227036,
+      0.021667214107318374,
+      0.0300436806124039,
+      0.02941349938293532
+    ]
+  },
+  "model_sha256": "fbc1846e78aaec3c99cd91e9cd94a2144892762901b12b2453bccf12a5b149c1",
+  "checkpoint_sha256": "c3d2d205b85de9f6a95abdd1e759efd9f3dab94eb30e0ecaa1e8ebbb417c8a4e",
+  "latent_sha256": {
+    "train": "decb1896d2f6656082299b10e1098c56585119dd5a0f557756d1166ef32e0ab3",
+    "validation": "3302b21ba2329e614a954afb309d3eebdacc3261566e501de589bdde7decfd48"
+  }
+}

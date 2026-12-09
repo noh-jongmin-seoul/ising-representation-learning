@@ -45,7 +45,7 @@
 
 ## 보충실험 · Ridge와 비선형 probe
 
-**상태는 계획 수립 완료, 구현 및 실행 대기다.** 기본 실험과 별도로 기록한다. 기존 전체 Test 점수를 본 뒤 추가한 탐색으로, 같은 Test에서 얻는 결과는 독립적인 재검증으로 해석하지 않는다. [실행 설정](../configs/nonlinear_probe.yaml) · [진행표](../research_workflow.md#보충실험--ridge와-비선형-probe)
+**2026-12-09 · 실행 및 검증 완료.** 본 실험의 전체 Test 점수를 확인한 뒤 같은 Test에서 진행한 탐색이다. [실행 설정](../configs/nonlinear_probe.yaml) · [진행표](../research_workflow.md#보충실험--ridge와-비선형-probe)
 
 1. **고정 입력** — 기존 최적 체크포인트 18개와 저장 잠재표현을 재사용한다. 체크포인트·분할·latent 해시와 행 순서를 확인한다. 각 행에서 같은 경계조건과 거리 1·2·4·8의 공간 상관값을 사용한다. Train에서만 입력 열을 표준화하고 상수 열을 0으로 처리한다. 모형별 AE 학습은 추가하지 않는다.
 2. **공통 비교** — 각 probe 계열에서 절대 자화 (u=|m|)를 사용한 `[u,u²]`, 잠재표현만 쓴 `[z]`, 두 정보를 함께 쓴 `[u,u²,z]`를 비교한다. 같은 잠재 차원에서 MLP와 CNN에 동일한 탐색 예산과 평가 방법을 적용한다.
@@ -53,3 +53,18 @@
 4. **비선형 probe** — 입력 → 은닉층 32개 → ReLU → 선형 출력 4개의 작은 MLP를 사용한다. Adam, 학습률 0.001, 배치 256, 50 epoch를 공통으로 적용한다. 시드 42·123·2026의 자화 기준을 각각 한 번 학습해 같은 시드끼리 공유한다. latent-only와 자화 통제 모형은 AE 시드에 대응하는 probe 시드를 사용한다. 최소 평균 Validation MSE의 epoch를 저장하고 동률이면 이른 epoch를 선택한다. 총 39회이며, AE 초기화 시드 효과와 probe 초기화 시드 효과는 분리해 추정하지 않는다.
 5. **선택 후 평가** — 전체 조건의 Validation 점수, 수치 유한성, CNN d=64의 오차 집중과 최댓값을 확인하고 선정 강도·epoch·해시를 고정한다. 이후 전체 Test에서 거리별 R²·RMSE, 계열별 자화 기준 대비 Incremental R², 같은 차원·시드의 CNN−MLP 차이를 집계한다. 기존 OLS 값은 참조로 읽는다. Ridge에서 회복되면 OLS 불안정성 완화의 근거로, 비선형에서 추가 개선되면 해당 비선형 모형으로 읽을 수 있는 정보의 근거로 보고한다. 비선형 점수에도 모델 용량과 학습 설정의 영향이 남는다.
 6. **추적** — 실행 ID에 probe 계열·입력 종류·모델·차원·시드를 포함한다. 공유 자화 기준에는 모델과 차원 대신 `shared`를 넣는다. `outputs/supplementary_probe/`에서 설정·분할·latent·체크포인트 해시, 후보별 Validation 기록, 선택 결과, 평가 시각, Test 지표와 실패 사유를 저장한다. 누락 및 재실행은 워크플로와 이슈 로그에 기록한다.
+
+| CNN d=64의 Test 진단 | 기존 OLS | Ridge | 비선형 |
+|---|---:|---:|---:|
+| 세 시드 평균 Q | −94.59048 | +0.00418 | +0.01549 |
+| C(1) 제곱오차 중 상위 10개 행 비중 | 99.91% 이상 | 0.43–0.50% | 0.52–0.62% |
+
+Ridge에서 OLS의 오차 집중이 크게 완화됐다. 비선형 probe는 각 계열의 자화 기준 대비 Q를 MLP·CNN의 세 차원 모두에서 높였고, 전체 대응 차이(CNN−MLP)는 Ridge −0.00502에서 비선형 −0.00043으로 줄었다. 계열마다 자화 기준을 따로 적합했다. 결과는 고정된 probe 용량과 학습 예산에서 관측한 탐색적 추가 설명력으로 해석한다. [거리별 점수](../outputs/supplementary_probe/test_results.json) · [시드별 비교](../outputs/supplementary_probe/summary.json) · [기존 OLS 지표](../outputs/metrics/final/)
+
+CPU에서 Python 3.12.6, PyTorch 2.11.0, NumPy 2.4.1을 사용했다. `fit`은 선택 파일이 없는 출력 경로에서 실행한다. 기존 선택으로 재현할 때는 `test`부터 실행한다. 고정된 선택을 평가하는 경우 최초 Test 접근 시각을 보존한다. [선택 기록](../outputs/supplementary_probe/selection.json) · [접근 기록](../outputs/supplementary_probe/test_access.json)
+
+```sh
+.venv/bin/python scripts/run_supplementary_probe.py fit
+.venv/bin/python scripts/run_supplementary_probe.py test
+.venv/bin/python scripts/summarize_supplementary_probe.py
+```
