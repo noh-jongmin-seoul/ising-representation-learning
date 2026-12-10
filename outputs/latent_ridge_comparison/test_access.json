@@ -1,0 +1,8 @@
+{
+  "timestamp": "2026-12-09T19:51:52+09:00",
+  "scope": "previously_observed_exploratory",
+  "probe_input": "latent_only",
+  "selection_sha256": "cdb214c38b27de2c0dcc2e89de84fca114500f83be5e64077bfb7b149d86a208",
+  "reference_sha256": "a24f526a62288d46eaf0da731aa4d6f48e6b7f1a2800522d0f5d939bcfa2d14b",
+  "plan_sha256": "7232fa1dd208eefb61762e44d5f2de924d89a0ccd86f48011e01f33306cc34a5"
+}

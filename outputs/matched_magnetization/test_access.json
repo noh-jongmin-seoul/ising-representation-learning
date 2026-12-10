@@ -1,0 +1,7 @@
+{
+  "timestamp": "2026-12-09T16:02:01+09:00",
+  "scope": "previously_observed_exploratory",
+  "plan_sha256": "ad9852943849ff9a7350a521878868814653171eb313f3189c3aa66034932f56",
+  "runner_sha256": "956d6b8dc59a5c9215ca8d0d8c4f6912e7155697e13b2e77013fe745ddfe3027",
+  "selection_sha256": "cdb214c38b27de2c0dcc2e89de84fca114500f83be5e64077bfb7b149d86a208"
+}

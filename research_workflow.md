@@ -2,7 +2,7 @@
 
 **기준 문서** — [research_design_specification.md](research_design_specification.md) v1.3 (2026-12-09)
 
-**현재 위치** — [원본 데이터 기본 감사](data/metadata/dataset_audit.json), 작업 01–22, 보충실험 S01–S04 완료. 작업 23의 보고서 내용 검토를 진행 중이다.
+**현재 위치** — [원본 데이터 기본 감사](data/metadata/dataset_audit.json), 작업 01–22, 보충실험 S01–S04 완료. 작업 23의 [연구보고서](docs/research_report.md)와 저장 결과 재현 검증까지 완료했다.
 
 ## 명세와의 정합성 유지 원칙
 
@@ -150,8 +150,13 @@ ISS-001의 원인 조사는 실험을 마친 뒤 여유가 있을 때만 진행�
 
 - 2026-12-09 · 보고서 내용 검토를 시작했다. 본 실험 가설 판정, 차원별 격자 복원 오차, OLS 불안정성과 보충실험, 변수 통제 및 데이터 한계의 근거를 대조했다. 명세의 오래된 진행 문구를 정리했다. [ISS-015](docs/issue_log.md#iss-015--연구-명세의-실험-진행-상태-불일치)
 - 본문 순서를 도메인 배경·연구 질문, 데이터, 실험 설계·수행, 본 실험 결과, 보충실험, 해석·한계로 확정했다. 부록 검토안에는 데이터 검증·EDA, 모델 구조·비용과 학습 이력, 실행별 성능·민감도와 OLS 진단, 후속 배치 64 파일럿, 재현 절차를 포함한다.
+- 보고서는 구조적 귀납적 편향과 제한된 잠재공간에서의 관계적 정보 표현을 상위 연구 질문으로 둔다. 그 질문을 2차원 Ising 스핀 상관의 선형 접근 가능성으로 구체화한다.
+- 보고서 결론을 재검토해 16차원의 복원·선형 평가 차이, 탐색적 차원별 경향, 고정 표현의 읽기 방식 민감도를 상위 질문과 연결했다. 전체 구조의 관측 차이와 구조적 요소의 개별 인과 효과에 대한 증거 범위를 명시했다.
 - 보고서 원본은 `docs/research_report.md`로 계획한다. 배경의 동일 자화 격자 예시, 실험 흐름도, 차원별 Test 복원 MSE 그림을 준비하고 기존 EDA·시드별 대응 비교·보충 probe 그림을 활용한다. Markdown은 상대 경로로 그림을 참조한다. 각 그림에 비교 대상, 범례와 값의 해석을 설명한다.
-- 보고서 본문 작성과 재현 절차 검증은 병행할 수 있다. 최종 표·그림 대조와 완료 처리는 두 작업을 마친 뒤 진행한다.
+- 보고서를 작성하거나 수정할 때 일반 Markdown 미리보기에서 수식과 기호를 확인한다. 보고서 표기와 점검 기준은 [연구 작업 규칙](AGENTS.md)을 따른다.
+- 독자가 연구 질문에서 결론까지 따라갈 수 있도록 실험 설계의 선택 이유, 세 단계의 수행 흐름, 주요 결과의 해설과 H1에 대한 답을 보강했다.
+- 본문 결과는 잠재표현 z만 사용한 Ridge, 동일 절대자화 그룹 내 Ridge, 사전 OLS 판정 순으로 설명한다. 두 Ridge 지표의 차이를 같은 표에 명시했다. 전체 복원 결과, OLS 계산 예시, 민감도 및 비선형 결과는 부록에서 확인할 수 있다.
+- 2026-12-09 · [본문 및 부록 A–E](docs/research_report.md) 작성 완료. 고정 체크포인트 18개와 본문 표를 대조하고 저장 결과의 집계 및 기존 그림을 재생성해 일치를 확인했다. 본문 링크 32개와 그림의 축·범례를 점검했다. 기본 테스트 51개 및 실제 MPS 재개 테스트 2개 통과. 전체 재학습은 이번 검증 범위 밖이며 ISS-002 등 자료·해석 한계는 보고서에 기록했다.
 
 ### 순차 실행 체크리스트
 
@@ -177,7 +182,7 @@ ISS-001의 원인 조사는 실험을 마친 뒤 여유가 있을 때만 진행�
 - [x] 20 · 최종 latent 추출, 복원 및 probe 평가
 - [x] 21 · 표현 분석과 자화 baseline 민감도 검토
 - [x] 22 · 가설 판단 및 최종 표·그림 생성
-- [ ] 23 · 연구 보고서와 재현 절차 검증
+- [x] 23 · 연구 보고서와 재현 절차 검증
 
 ### 보충실험 · Ridge와 비선형 probe
 
@@ -193,6 +198,49 @@ ISS-001의 원인 조사는 실험을 마친 뒤 여유가 있을 때만 진행�
 CNN d=64의 평균 Q는 기존 OLS −94.59048, Ridge +0.00418, 비선형 +0.01549였다. 전체 차원·시드의 평균 CNN−MLP 차이는 Ridge −0.00502, 비선형 −0.00043이었다. 비선형 probe 39개 중 20개가 마지막 epoch를 선택했다. 같은 Test를 다시 사용한 탐색 결과다. [이슈 이력](docs/issue_log.md#iss-010--cnn-d64-선형-probe-불안정) · [탐색 범위](docs/issue_log.md#iss-014--보충-probe의-탐색-경계)
 
 완료한 보충실험은 작업 23의 보고서에 탐색 결과로 반영한다.
+
+### 보충실험 · 동일 절대자화에서의 공간 상관
+
+- **S05 · 평가 규칙 고정 및 실행 완료**. 고정된 AE 18개와 Validation에서 선택한 Ridge를 사용했다. 동일 절대자화 그룹 안의 상관 차이를 평가했으며 OLS·비선형 probe와 낮은 자화 구간을 함께 비교했다. [프로토콜](docs/experiment_protocol.md#보충실험--동일-절대자화에서의-공간-상관) · [Test 접근 기록](outputs/matched_magnetization/test_access.json)
+- **S06 · 집계 및 해석 완료**. 전체 51,000개를 513개 그룹에 묶어 평가했다. 직접 쌍을 비교한 합성 예제로 그룹 중심화 지표의 일치를 확인했다. 재실행에서 결과·그림·접근 기록의 SHA-256이 일치했다. 기본 테스트 51개 통과, MPS 전용 2개 미실행. Ridge에서 16·64차원은 전체와 낮은 자화 구간 모두 세 seed에서 MLP 점수가 높았다. [실행별 결과](outputs/matched_magnetization/results.json) · [비교 그림](outputs/matched_magnetization/ridge.png)
+
+### 후속 평가 · 가장 큰 스핀 덩어리
+
+- **S07 · 평가 계획 확정**. 최대 덩어리의 스핀 개수를 예측하고, 동일 절대자화 그룹 내 평균 절대 오차로 비교한다. 다음 단계는 덩어리 크기 계산과 지표 검증이며, 두 작업은 병행 가능하다. 고정 표현 평가와 집계는 두 검증을 마친 뒤 시작한다. [실험 계획](docs/experiment_protocol.md#후속-평가--가장-큰-스핀-덩어리)
+- **S08 · 구현 및 평가 완료**. 균일 격자, 체커보드, 회전·전체 스핀 반전, 보고서의 64·512스핀 반례를 확인했다. Train 35,700개와 Validation 15,300개에서 Ridge 후보를 비교하고 선택을 고정한 뒤 Test 51,000개를 평가했다. [Validation 선택](outputs/largest_cluster/selection.json) · [Test 접근 기록](outputs/largest_cluster/test_access.json)
+- **S09 · 결과 검증 및 별도 기록 완료**. 동일 절대자화 513개 그룹에서 기준 오차는 30.25스핀이고, 모든 고정 표현의 Ridge 오차가 이보다 높았다. 사용자 결정으로 연구보고서에서는 제외하고 이 절과 실험 산출물에 기록한다. Test 재평가에서 결과·그림·선택·접근 기록의 해시가 일치했다. 기본 테스트 51개 통과, MPS 전용 2개 미실행. [결과](outputs/largest_cluster/results.json) · [그림](outputs/largest_cluster/comparison.png)
+
+### 보충실험 · 같은 z 단독 예측값의 두 가지 평가
+
+- **S10 · 재채점 및 보고서 반영 완료**. 고정 Ridge 18개의 전체 R²가 기존 z 단독 결과와 일치함을 확인한 뒤, 같은 예측값을 동일 절대자화 그룹에서도 채점했다. 그룹 내 평균 R²는 18개 모두 음수였다. 재실행 결과·그림·Test 접근 기록이 일치했다. 사전 OLS 판정과 자화와 z를 함께 입력한 분석은 각각 구분해 기록했다. [평가 규칙](docs/experiment_protocol.md#보충실험--같은-z-단독-예측값의-두-가지-평가) · [결과](outputs/latent_ridge_comparison/results.json)
+
+### 독립 확인 평가 · 동일 절대자화 Ridge
+
+- **S11 · 규칙 고정 및 데이터 생성 완료**. 새 모델 점수를 보기 전에 9개 온도와 3,456개 체인, 그룹 내 R², 시드별 가설 판정 규칙을 기록했다. 초기 저온 생성의 진단 실패를 기록하고, heat-bath와 Wolff를 결합한 최종 생성에서 모든 온도의 진단을 통과했다. [계획](docs/experiment_protocol.md#독립-확인-평가--동일-절대자화-ridge) · [최종 생성 진단](outputs/independent_ising/generation.json) · [ISS-017](docs/issue_log.md#iss-017--독립-ising-데이터의-저온-생성-진단-실패)
+- **S12 · 고정 표현 평가 완료**. CPU 인코딩과 Ridge 예측을 저장된 Validation 표본 및 예측과 대조했다. 18개 고정 모델로 동일 절대자화 비교를 수행했다. 501개 그룹 중 475개에서 3,430개 격자가 점수에 기여했다. 16·64차원에서 세 seed 모두 MLP가 앞섰고, 세 seed의 전체 대응 차이가 모두 음수였다. [평가 접근 기록](outputs/independent_ising/test_access.json) · [상세 결과](outputs/independent_ising/results.json)
+- **S13 · 재현 및 외부 보고서 확인 완료**. 생성 재실행의 원시 바이트 및 평가 재실행 결과의 해시를 대조했다. 기본 테스트 51개 통과, MPS 전용 2개 미실행. 외부용 보고서에 이 평가만 본문 결과로 반영했다. [외부용 원고](docs/research_report_external.md)
+- **외부용 원고 범위 변경**. 사용자 결정에 따라 새 격자의 생성과 독립 평가 결과를 원고에서 제외했다. 현재 원고는 제공 Test에서의 동일 절대자화 Ridge 비교(S05–S06)를 탐색 결과로 설명한다. 독립 평가의 생성·평가·재현 기록은 S11–S13에 보존했다.
+- **외부용 원고의 최종 비교 변경**. 사용자 결정으로 제공 Train에서 z만으로 적합한 OLS를 제공 Test의 z만으로 평가한 결과를 본문에 사용한다. 외부 원고의 질문은 공간 상관 전체의 선형 예측력으로 맞췄다. 사전 연구 설계의 자화 대비 추가 설명력 평가와 별도 후속 평가 기록은 각 단계에 보존한다. [외부용 원고](docs/research_report_external.md)
+- 외부 원고에 시드별 대응표와 거리별 결과표를 추가했다. 가설·방법·도식·결론의 비교 범위와 표의 수치를 저장된 z 단독 OLS 기록에 대조했다.
+- **작업 23 외부 원고 수정 · 2026-12-09**. 명세 §§10–11, 16에 맞춰 고정 표현 18개의 Train 표준화 및 z 단독 OLS를 재현하고 전체 Test 51,000개를 채점했다. 주 지표 R²에 절대오차 중앙값을 보조 지표로 병기했다. 거리별 표의 수치는 진단 기록에 보존하고 본문은 시드별 대응표와 그래프로 정리했다. 64차원 CNN의 극단 예측(ISS-010), 시드 수 및 데이터 중복에 따른 해석 한계를 명시했다. [외부 원고](docs/research_report_external.md) · [진단 기록](outputs/metrics/latent_ols_diagnostics.json) · [재현 스크립트](scripts/analyze_external_ols.py)
+- **작업 23 외부 원고 해석 보강 · 2026-12-09**. 기존 z 단독 OLS 기록에서 MLP의 시드별 차원 변화, CNN의 R²와 MedAE 차이, 64차원 MLP의 거리별 점수를 대조했다. 공간 상관의 정의를 기준으로 격자 전체의 정렬 정보와 특정 경계 위치·방향을 구분해 논의했다. [외부 원고 4.2절](docs/research_report_external.md#42-표현학습과-물리적-해석)
+- **작업 23 외부 원고에 Ridge 후속 결과 반영 · 2026-12-09**. 명세 §10.4와 완료한 S01–S04 범위에서 64차원 z 단독 Ridge 6개를 전체 Test에서 재현했다. OLS 큰 오차 발견, 같은 표현에 대한 Ridge 적용, 결과 해석이 이어지도록 초록·방법·결과·논의를 갱신했다. 64차원 CNN의 거리 1 제곱오차 집중도와 Ridge의 시드별 R²를 그림으로 제시했다. [외부 원고 3.4절](docs/research_report_external.md#34-ridge를-이용한-후속-안정성-점검) · [진단 기록](outputs/metrics/latent_ridge_followup.json) · [재현 스크립트](scripts/analyze_external_ridge.py)
+- **작업 23 결과 시각화 · 2026-12-09**. 4·16·64차원과 CNN·MLP, 시드 세 개의 z 단독 OLS 및 Ridge 점수 36개를 회귀별로 시각화했다. 외부 원고에서는 OLS 그림과 요약표를 3.1절에, Ridge 그림과 요약표를 3.4절에 배치했다. [OLS 결과](docs/research_report_external.md#31-ols-전체-결과) · [Ridge 결과](docs/research_report_external.md#34-ridge를-이용한-후속-안정성-점검)
+- **작업 23 외부 원고 가독성 개선 · 2026-12-09**. 공간 상관의 계산과 해석을 스핀 쌍 예시로 설명했다. 자화 단서, 구조 요소별 비교, 데이터 중복과 반복 수에 따른 한계를 해당 후속 검증과 연결했다. [외부 원고 4.2–4.3절](docs/research_report_external.md#42-표현학습과-물리적-해석)
+- **작업 23 연구 방법 도식 추가 · 2026-12-09**. 사용자 제공 SVG를 외부 원고 2절에 배치했다. 명세 §10 및 외부 원고의 범위에 맞춰 격자 복원, 인코더 고정, z 단독 공간 상관 예측 순서를 대조했다. OLS와 후속 Ridge의 순서, 두 지표의 역할을 캡션에 표시했다. [외부 원고 2절](docs/research_report_external.md#2-연구-방법)
+- **작업 23 핵심 수식 추가 · 2026-12-09**. 외부 원고에 예측 대상 C(r)과 주 지표 R²의 계산식을 추가했다. 명세 §§4, 11의 정의와 경계 밖 쌍 제외 및 거리별 Test 평균을 사용하는 계산 구현을 대조했다. [공간 상관](docs/research_report_external.md#22-잠재벡터만-사용한-선형-예측) · [평가 지표](docs/research_report_external.md#23-평가-지표와-비교-단위)
+- **작업 23 외부 원고 용어 정리 · 2026-12-09**. 방법을 뜻하는 linear probing과 모델을 뜻하는 linear probe를 구분했다. fitting, checkpoint, baseline 등 용어를 정리하고 수치·수식, 평가 절차와 그림의 정합성을 대조했다. [외부 원고](docs/research_report_external.md)
+- **작업 23 외부 원고 문장 교정 · 2026-12-09**. 표와 결과 설명에서 큰 오차가 R²에 미친 영향을 직접 설명하도록 문장을 다듬었다. 4.3절의 중복과 독립성 표기를 분할 기록과 맞췄으며, 수치·수식·그림 링크를 대조했다. [외부 원고](docs/research_report_external.md) · [ISS-005](docs/issue_log.md#iss-005--생성-과정과-표본-독립성-미확인)
+- **작업 23 제출용 PDF 작성 · 2026-12-09**. 최신 외부 원고를 바탕으로 첫 페이지 상단에 연구자 노종민을 표기한 A4 6쪽 PDF를 제작했다. 본문과 표는 모노톤으로 정리하고 도식과 그래프 네 개의 색상을 유지했다. 전 페이지를 렌더링해 배치를 검토했고, Markdown의 텍스트·수식·표와 참고문헌 링크를 대조했다. [최종 PDF](output/pdf/ising_research_report.pdf)
+
+재현 명령은 저장소 루트에서 실행한다.
+
+```sh
+clang -std=c11 -Wall -Wextra -Werror -O3 scripts/ising_heat_bath.c -o /tmp/ising-heat-bath-independent
+/tmp/ising-heat-bath-independent > /tmp/ising-independent-mixed.bin
+.venv/bin/python scripts/evaluate_independent_ising.py prepare --raw /tmp/ising-independent-mixed.bin
+.venv/bin/python scripts/evaluate_independent_ising.py score
+```
 
 ### 후속 AE 학습 · 배치 크기 64
 
